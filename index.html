@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUM CORE Systems | Frota, passageiros e oficina sob controle</title>
-<meta name="description" content="Chega de planilha. NEXUM Fleet: rotas, passageiros, rastreamento e conferência de quilômetros em um só sistema. NEXUM Inspect: manutenção com foto, orçamento aprovado e fatura. Peça uma apresentação.">
-<meta property="og:title" content="NEXUM CORE Systems | Frota, passageiros e oficina sob controle">
-<meta property="og:description" content="Chega de planilha: rotas, passageiros, frota e manutenção em um só lugar. Funciona até sem sinal.">
+<title>NEXUM Inspect | Tudo o que a oficina precisa para a gestão da manutenção</title>
+<meta name="description" content="NEXUM Inspect: gestão da manutenção da oficina. Recebimento do veículo com avarias e fotos, orçamento aprovado pelo cliente no WhatsApp, execução com foto, estoque, financeiro e histórico de cada carro. Também NEXUM Fleet para frotas e transporte coletivo.">
+<meta property="og:title" content="NEXUM Inspect | Gestão da manutenção da oficina">
+<meta property="og:description" content="Da chegada do carro à entrega: avarias registradas, orçamento aprovado pelo WhatsApp e tudo com foto. Funciona até sem sinal.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#142B45">
 <link rel="icon" type="image/svg+xml" href="site/nexum-icone.svg">
@@ -326,6 +326,28 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
 .subtit{margin:72px 0 36px;text-align:center}.subtit h3{font-size:clamp(22px,2.6vw,30px);font-weight:800}.subtit p{color:var(--texto);margin-top:8px}
 
 #fluxo .passos.seis{grid-template-columns:repeat(6,1fr)}
+/* recebimento do veículo (Inspect) */
+.receb{background:#fff;color:var(--marinho);border-radius:18px;box-shadow:var(--sombra-forte);overflow:hidden;border:1px solid var(--linha)}
+.receb-corpo{display:grid;grid-template-columns:140px 1fr;gap:22px;padding:20px 22px 8px;align-items:start}
+.receb-carro{width:140px;height:auto}
+.receb-lado h4{font:800 11.5px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--texto);margin:0 0 8px}
+.receb-lado h4:not(:first-child){margin-top:16px}
+.receb-av{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--linha)}
+.receb-av b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#F2A33A;color:var(--marinho-900);font:800 12px Manrope,sans-serif}
+.receb-av span{display:block;font-weight:700;font-size:14px;line-height:1.3}.receb-av small{font-size:12px;color:var(--texto)}
+.receb-tanque{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.receb-tanque i{height:10px;border-radius:4px;background:#E4ECF2}.receb-tanque i.on{background:linear-gradient(90deg,var(--petroleo),var(--turquesa))}
+.receb-leg{display:block;font-size:12px;color:var(--texto);margin-top:6px}
+.receb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.receb-tags span{font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:99px;border:1px solid var(--linha);background:var(--claro);color:var(--marinho)}
+.receb-tags span:first-child{background:#FFF3DC;border-color:#F5D08A;color:#8F5600}
+.receb-pe{display:flex;gap:10px;align-items:center;margin:14px 22px 20px;padding:12px 14px;border-radius:var(--raio);background:#E4F4EC;border:1px solid #A7DCC3;color:#17714A;font-weight:700;font-size:14px}
+.receb-pe .ic{width:20px;height:20px}
+.receb-nota{margin-top:12px;text-align:right;font-size:13px;color:var(--texto)}
+.passos.seis-lt{grid-template-columns:repeat(6,1fr)}
+@media (max-width:1020px){.passos.seis-lt{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.passos.seis-lt{grid-template-columns:1fr}}
+@media (max-width:480px){.receb-corpo{grid-template-columns:1fr}.receb-carro{width:110px;margin:0 auto}}
 .painel .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;position:relative}
 .painel .sub-t{font:800 11.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--turquesa);margin:0 0 14px;position:relative}
 .painel .sub-t:not(:first-of-type){margin-top:26px}
@@ -608,20 +630,12 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   <path d="M16 2v4" />
   <rect width="18" height="18" x="3" y="4" rx="2" />
   <path d="M3 10h18" /></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol></svg>
-<a class="sr" href="#produtos">Ir para o conteúdo</a>
+<a class="sr" href="#inspect">Ir para o conteúdo</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="NEXUM CORE Systems, início"><img src="site/logos/nexum-core-systems-escuro.svg" alt="NEXUM CORE Systems" width="190" height="48"></a>
-    <nav aria-label="Principal"><ul id="menu">
-      <li><a href="#produtos">Produtos</a></li>
-      <li><a href="#fleet">Fleet</a></li>
-      <li><a href="#tour">Por dentro</a></li>
-      <li><a href="#inspect">Inspect</a></li>
-      <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#fluxo">Como funciona</a></li>
-      <li><a href="#faq">Dúvidas</a></li>
-    </</ul></nav>
+    <nav aria-label="Principal"><ul id="menu"><li><a href="#produtos">Produtos</a></li><li><a href="#inspect">Inspect</a></li><li><a href="#recebimento">Recebimento</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#fleet">Fleet</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#faq">Dúvidas</a></li></ul></nav>
     <a class="btn btn-pri nv" href="#contato">Pedir apresentação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
@@ -633,27 +647,45 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   <span class="orb a"></span><span class="orb b"></span>
   <div class="wrap">
     <div>
-      <span class="selo"><b><svg class="ic"><use href="#i-check"/></svg></b>Feito para a operação real, no campo e na mina</span>
-      <h1>Chega de planilha: frota, passageiros e manutenção <span class="grad">em um só lugar</span>.</h1>
-      <p class="lead">Com o NEXUM Fleet, você sabe onde cada ônibus está, quem embarcou e quantos quilômetros foram rodados. Com o NEXUM Inspect, acompanha cada conserto com foto e orçamento aprovado. Tudo fica registrado, até onde não tem sinal.</p>
+      <span class="selo"><b><svg class="ic"><use href="#i-check"/></svg></b>NEXUM Inspect · gestão da manutenção da oficina</span>
+      <h1>Tudo o que a oficina precisa para a gestão da manutenção, <span class="grad">do recebimento à entrega</span>.</h1>
+      <p class="lead">Registre como o carro chegou, mande o orçamento para o cliente aprovar pelo WhatsApp e acompanhe cada serviço com foto. Peças, estoque, financeiro e o histórico de cada veículo ficam no mesmo lugar, até onde não tem sinal.</p>
       <div class="cta">
-        <a class="btn btn-pri" href="#contato" data-prod="NEXUM Fleet">Pedir uma apresentação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-        <a class="btn btn-sec" href="#fleet">Ver o NEXUM Fleet</a>
+        <a class="btn btn-pri" href="#contato" data-prod="NEXUM Inspect">Pedir uma apresentação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-sec" href="#inspect">Ver o NEXUM Inspect</a>
       </div>
       <div class="hero-pontos">
         <span><svg class="ic"><use href="#i-wifi-off"/></svg>Funciona sem internet</span>
-        <span><svg class="ic"><use href="#i-map-pin"/></svg>Frota ao vivo</span>
+        <span><svg class="ic"><use href="#i-message-circle"/></svg>Aprovação pelo WhatsApp</span>
         <span><svg class="ic"><use href="#i-smartphone"/></svg>Web e Android</span>
       </div>
     </div>
 
     <div>
       <div class="abas" role="tablist" aria-label="Escolha o sistema para visualizar">
-        <button role="tab" id="t-fleet" aria-selected="true" aria-controls="p-fleet"><svg class="ic"><use href="#i-bus"/></svg>Fleet</button>
-        <button role="tab" id="t-inspect" aria-selected="false" aria-controls="p-inspect" tabindex="-1"><svg class="ic"><use href="#i-wrench"/></svg>Inspect</button>
+        <button role="tab" id="t-inspect" aria-selected="true" aria-controls="p-inspect"><svg class="ic"><use href="#i-wrench"/></svg>Inspect</button>
+        <button role="tab" id="t-fleet" aria-selected="false" aria-controls="p-fleet" tabindex="-1"><svg class="ic"><use href="#i-bus"/></svg>Fleet</button>
       </div>
 
-      <div class="palco pane" id="p-fleet" role="tabpanel" aria-labelledby="t-fleet">
+      <div class="palco pane" id="p-inspect" role="tabpanel" aria-labelledby="t-inspect">
+        <div class="janela" aria-hidden="true">
+          <div class="j-barra"><i></i><i></i><i></i><span>NEXUM Inspect · Início</span></div>
+          <div class="j-corpo">
+            <div class="j-titulo"><h4>Painel da oficina</h4><small>hoje</small></div>
+            <div class="kpis">
+              <div class="kpi pe"><small>Ordens abertas</small><strong>12</strong></div>
+              <div class="kpi al"><small>Aguardando aprovação</small><strong>3</strong></div>
+              <div class="kpi ok"><small>Concluídas no mês</small><strong>48</strong></div>
+            </div>
+            <div class="os"><span class="pl">QRX-4F21</span><div><b>Troca de pastilhas e discos</b><span>Recebimento com 2 avarias · 6 fotos</span></div><span class="bd s"><svg class="ic"><use href="#i-circle-check"/></svg>Concluída</span></div>
+            <div class="os"><span class="pl">BRA-2E19</span><div><b>Revisão 40.000 km</b><span>Link do orçamento enviado no WhatsApp</span></div><span class="bd a"><svg class="ic"><use href="#i-clock"/></svg>Aprovação</span></div>
+            <div class="os"><span class="pl">PJK-7C03</span><div><b>Diagnóstico de suspensão</b><span>Mecânico executando tarefas</span></div><span class="bd i"><svg class="ic"><use href="#i-wrench"/></svg>Em execução</span></div>
+          </div>
+        </div>
+        <div class="flutua f1"><span class="bola"><svg class="ic"><use href="#i-camera"/></svg></span><div><b>Foto carimbada</b><span>Data, hora, GPS e placa</span></div></div>
+        <div class="flutua f2"><span class="bola"><svg class="ic"><use href="#i-shield-check"/></svg></span><div><b>Orçamento aprovado</b><span>Pelo cliente, no link</span></div></div>
+      </div>
+      <div class="palco pane" id="p-fleet" role="tabpanel" aria-labelledby="t-fleet" hidden>
         <div class="janela" aria-hidden="true">
           <div class="j-barra"><i></i><i></i><i></i><span>NEXUM Fleet · Mapa online</span></div>
           <div class="j-corpo">
@@ -688,33 +720,15 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
         <div class="flutua f2"><span class="bola"><svg class="ic"><use href="#i-bell"/></svg></span><div><b>Veículo reprovado na vistoria</b><span>Aviso para a manutenção</span></div></div>
       </div>
 
-      <div class="palco pane" id="p-inspect" role="tabpanel" aria-labelledby="t-inspect" hidden>
-        <div class="janela" aria-hidden="true">
-          <div class="j-barra"><i></i><i></i><i></i><span>NEXUM Inspect · Início</span></div>
-          <div class="j-corpo">
-            <div class="j-titulo"><h4>Painel da oficina</h4><small>hoje</small></div>
-            <div class="kpis">
-              <div class="kpi pe"><small>Ordens abertas</small><strong>12</strong></div>
-              <div class="kpi al"><small>Aguardando aprovação</small><strong>3</strong></div>
-              <div class="kpi ok"><small>Concluídas no mês</small><strong>48</strong></div>
-            </div>
-            <div class="os"><span class="pl">QRX-4F21</span><div><b>Troca de pastilhas e discos</b><span>Vistoria de entrada · 6 fotos</span></div><span class="bd s"><svg class="ic"><use href="#i-circle-check"/></svg>Concluída</span></div>
-            <div class="os"><span class="pl">BRA-2E19</span><div><b>Revisão 40.000 km</b><span>Orçamento enviado à locadora</span></div><span class="bd a"><svg class="ic"><use href="#i-clock"/></svg>Aprovação</span></div>
-            <div class="os"><span class="pl">PJK-7C03</span><div><b>Diagnóstico de suspensão</b><span>Mecânico executando tarefas</span></div><span class="bd i"><svg class="ic"><use href="#i-wrench"/></svg>Em execução</span></div>
-          </div>
-        </div>
-        <div class="flutua f1"><span class="bola"><svg class="ic"><use href="#i-camera"/></svg></span><div><b>Foto carimbada</b><span>Data, hora, GPS e placa</span></div></div>
-        <div class="flutua f2"><span class="bola"><svg class="ic"><use href="#i-shield-check"/></svg></span><div><b>Parecer: Apto</b><span>Inspeção de saída</span></div></div>
-      </div>
     </div>
   </div>
 </section>
 
 <div class="faixa"><div class="wrap">
-  <span><svg class="ic"><use href="#i-building-2"/></svg>Dados de cada empresa separados</span>
-  <span><svg class="ic"><use href="#i-lock"/></svg>Perfis e permissões por função</span>
+  <span><svg class="ic"><use href="#i-camera"/></svg>Foto com data, hora e placa gravadas</span>
+  <span><svg class="ic"><use href="#i-message-circle"/></svg>Cliente aprova sem login, pelo link</span>
+  <span><svg class="ic"><use href="#i-lock"/></svg>Cada pessoa vê só o que é dela</span>
   <span><svg class="ic"><use href="#i-wifi-off"/></svg>Funciona sem internet</span>
-  <span><svg class="ic"><use href="#i-radio-tower"/></svg>Rastreador, software e monitoramento</span>
   <span><svg class="ic"><use href="#i-smartphone"/></svg>Navegador e app Android</span>
 </div></div>
 
@@ -722,13 +736,27 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
 <section id="produtos">
   <div class="wrap">
     <div class="cab c rv"><span class="eyebrow">Nossos sistemas</span>
-      <h2>Um sistema para o transporte, outro para a manutenção</h2>
-      <p>Um cuida do transporte de pessoas, o outro da manutenção dos veículos. Use um ou os dois, e contrate só o que a sua operação precisa.</p></div>
+      <h2>Um sistema para a oficina, outro para o transporte</h2>
+      <p>O NEXUM Inspect cuida da manutenção dos veículos e o NEXUM Fleet do transporte de pessoas. Use um ou os dois, e contrate só o que a sua operação precisa.</p></div>
 
     <div class="prod">
       <article class="card esc destaque rv">
         <span class="selo-dest">Em destaque</span>
-        <img class="logo" src="site/logos/nexum-fleet-escuro.svg" alt="NEXUM Fleet" height="46">
+        <img class="logo" src="site/logos/nexum-inspect-escuro.svg" alt="NEXUM Inspect" height="46">
+        <h3>Gestão da manutenção da oficina</h3>
+        <p>Do recebimento do carro à entrega, com orçamento aprovado pelo WhatsApp, foto em cada etapa e o financeiro em dia. Funciona até sem sinal.</p>
+        <div class="tags"><span class="tag">Oficinas</span><span class="tag">Locadoras</span><span class="tag">Frotas</span></div>
+        <ul class="lista">
+          <li><svg class="ic"><use href="#i-check"/></svg>Recebimento do veículo com avarias no desenho do carro, fotos, tanque e ciência do cliente</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Orçamento por link no WhatsApp: o cliente aprova ou recusa pelo celular, sem login</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Foto com data, hora, local e placa gravados, e aviso de foto repetida</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Estoque, nota fiscal, fatura mensal, etiqueta de troca de óleo e histórico de cada veículo</li>
+        </ul>
+        <a class="btn btn-pri" href="#inspect">Conhecer o Inspect por dentro <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+      </article>
+
+      <article class="card cla rv d1">
+        <img class="logo" src="site/logos/nexum-fleet-claro.svg" alt="NEXUM Fleet" height="46">
         <h3>Frota, rastreamento e passageiros</h3>
         <p>Do ônibus no mapa ao embarque por crachá e ao quilômetro conferido. Um sistema só, contratado por partes, com serviço completo da NEXUM.</p>
         <div class="tags"><span class="tag">Transportadoras</span><span class="tag">Mineradoras</span><span class="tag">Transporte coletivo</span></div>
@@ -738,21 +766,7 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
           <li><svg class="ic"><use href="#i-check"/></svg>Aplicativo do motorista no celular, com vistoria do veículo, registro da viagem e embarque, mesmo sem sinal</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Quilômetros por rota e dia, prontos para o cliente conferir e aprovar</li>
         </ul>
-        <a class="btn btn-pri" href="#fleet">Conhecer o Fleet por dentro <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-      </article>
-
-      <article class="card cla rv d1">
-        <img class="logo" src="site/logos/nexum-inspect-claro.svg" alt="NEXUM Inspect" height="46">
-        <h3>Vistoria, ordem de serviço e manutenção</h3>
-        <p>Oficina e contratante no mesmo registro. Da vistoria feita sem internet à fatura paga, com prova em foto e cada etapa medida no tempo.</p>
-        <div class="tags"><span class="tag">Oficinas</span><span class="tag">Locadoras</span><span class="tag">Frotas</span></div>
-        <ul class="lista">
-          <li><svg class="ic"><use href="#i-check"/></svg>Vistoria de entrada, saída e inspeção, com resultado Apto, Com ressalvas ou Inapto</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Foto com data, hora, local e placa gravados, e aviso de foto repetida</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Orçamento aprovado item a item e catálogo padronizado de peças e mão de obra</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Estoque, nota fiscal, fatura mensal e histórico de cada veículo</li>
-        </ul>
-        <a class="btn btn-esc" href="#inspect" data-prod="NEXUM Inspect">Conhecer o Inspect <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-esc" href="#fleet" data-prod="NEXUM Fleet">Conhecer o Fleet <svg class="ic"><use href="#i-arrow-right"/></svg></a>
       </article>
     </div>
 
@@ -767,32 +781,199 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
 <section id="dores">
   <div class="wrap">
     <div class="cab c rv"><span class="eyebrow">O problema que resolvemos</span>
-      <h2>O transporte coletivo costuma rodar em planilha, rádio e boa vontade</h2>
-      <p>Até o dia em que um ônibus sai lotado, outro vazio, e ninguém consegue provar quem fez o quê na hora de medir o contrato.</p></div>
+      <h2>Em muitas oficinas, a manutenção ainda roda em papel, planilha e WhatsApp solto</h2>
+      <p>Até o dia em que o cliente diz que o risco não estava lá, o orçamento se perde no meio da conversa e ninguém lembra que peça foi trocada, nem quando.</p></div>
     <div class="vs">
       <div class="sem rv">
-        <h3><svg class="ic"><use href="#i-triangle-alert"/></svg>Como é hoje, na maioria das operações</h3>
+        <h3><svg class="ic"><use href="#i-triangle-alert"/></svg>Como é hoje, em muitas oficinas</h3>
         <ul>
-          <li><svg class="ic"><use href="#i-x"/></svg>Rotas em planilha que ninguém atualiza e passageiro sem lugar certo</li>
-          <li><svg class="ic"><use href="#i-x"/></svg>Rota lotada de um lado e ônibus rodando vazio do outro</li>
-          <li><svg class="ic"><use href="#i-x"/></svg>Viagem esquecida aberta, vistoria no papel, defeito de veículo que só aparece tarde</li>
-          <li><svg class="ic"><use href="#i-x"/></svg>Fim do mês com discussão de quilometragem entre transportadora e contratante</li>
-          <li><svg class="ic"><use href="#i-x"/></svg>Oficina sem prova: o que foi trocado, quando e por quem</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Carro recebido sem registro, e a avaria que já existia vira discussão na entrega</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Orçamento mandado por mensagem, perdido na conversa e aprovado "de boca"</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Foto no celular de cada mecânico, sem data, sem placa e sem ligação com o serviço</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Peça que acaba sem aviso e compra feita na pressa</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Cliente que não volta para a próxima revisão porque ninguém lembrou de chamar</li>
         </ul>
       </div>
       <div class="com rv d1">
-        <h3><svg class="ic"><use href="#i-circle-check"/></svg>Com a NEXUM</h3>
+        <h3><svg class="ic"><use href="#i-circle-check"/></svg>Com o NEXUM Inspect</h3>
         <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Cada passageiro vinculado a uma rota e turma, com limite de lugares e reserva para faltas sob controle</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Sugestão de melhoria das rotas que o gestor aprova: nada muda sozinho</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Vistoria diária no celular, alerta na hora e encerramento automático de viagem esquecida</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Quilômetros por rota e dia aprovados em etapas, com histórico de quem mudou o quê</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Foto com data e hora, orçamento aprovado item a item e tempo registrado em cada etapa</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Recebimento com avarias marcadas no desenho do carro, fotos, tanque e ciência do cliente</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Orçamento por link no WhatsApp: o cliente vê as fotos e aprova ou recusa pelo celular, sem login</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Foto com data, hora, local e placa gravados na imagem e guardada na ordem de serviço</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Estoque com baixa automática e sugestão do que comprar</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Etiqueta com a próxima troca e lista de clientes para chamar, com a mensagem pronta</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
+
+<!-- INSPECT -->
+<section id="inspect">
+  <div class="wrap">
+    <div class="ins-topo">
+      <div class="ins-txt rv"><span class="eyebrow">NEXUM Inspect</span>
+        <h2>Manutenção sem discussão: cada peça, foto e hora na mesma ordem de serviço</h2>
+        <p>Oficina e contratante trabalham no mesmo registro. Menos planilha e WhatsApp, mais prova para decidir e para cobrar.</p>
+        <ul class="ins-pontos">
+          <li><span class="b"><svg class="ic"><use href="#i-wallet"/></svg></span><div><b>Só o aprovado vira serviço</b><span>O cliente aprova pelo link, ou a contratante item a item, antes da execução.</span></div></li>
+          <li><span class="b"><svg class="ic"><use href="#i-camera"/></svg></span><div><b>Foto com carimbo dentro da imagem</b><span>Data, hora, placa e responsável gravados na própria foto.</span></div></li>
+          <li><span class="b"><svg class="ic"><use href="#i-timer"/></svg></span><div><b>Tempo medido em cada etapa</b><span>Veículo parado e prazo de aprovação à vista, sem cronometrar na mão.</span></div></li>
+        </ul>
+        <a class="btn btn-pri" href="#contato" data-prod="NEXUM Inspect">Quero ver o Inspect em ação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="rv d1">
+        <div class="osv" role="group" aria-label="Exemplo de ordem de serviço do NEXUM Inspect">
+          <div class="os-cab"><div><b>OS 2481 · QWE-4F21</b><small>Caminhão-pipa · Parada preventiva</small></div><span class="os-chip" id="os-chip">Aguardando aprovação</span></div>
+          <ol class="os-etapas" aria-label="Etapas da ordem de serviço">
+            <li class="f">Agendada</li><li class="f">Entrada</li><li class="a">Orçamento</li><li>Execução</li><li>Saída</li><li>Faturada</li>
+          </ol>
+          <div class="os-corpo">
+            <div class="os-orc"><h4>Orçamento da oficina</h4>
+              <div id="os-itens"></div>
+              <div class="os-tot"><span>Total aprovado</span><div><b id="os-total">R$ 0,00</b><small id="os-cont"></small></div></div>
+            </div>
+            <div class="os-lado">
+              <div><h4>Evidência da entrada</h4>
+                <div class="os-foto" role="img" aria-label="Foto ilustrativa de um disco de freio com carimbo de data, hora e placa">
+                  <svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="52" r="38" fill="#5c6b7a"/><circle cx="80" cy="52" r="30" fill="#7d8c9a"/><circle cx="80" cy="52" r="10" fill="#26343f"/><g fill="#26343f"><circle cx="80" cy="30" r="3.5"/><circle cx="99" cy="41" r="3.5"/><circle cx="99" cy="63" r="3.5"/><circle cx="80" cy="74" r="3.5"/><circle cx="61" cy="63" r="3.5"/><circle cx="61" cy="41" r="3.5"/></g></svg>
+                  <i>22/10/2026 14:32 · QWE-4F21<br>Rafael M. · Oficina Central</i></div></div>
+              <div class="os-par"><b>2 d 04 h</b><small>veículo parado · prazo de 3 dias</small><div class="bar"><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="os-nota">Exemplo ilustrativo com dados fictícios. Toque nos botões para aprovar ou contestar.</p>
+      </div>
+    </div>
+    <div class="ins-tres">
+      <div><h3>Para a oficina</h3><p class="sub">Menos digitação, menos retrabalho</p>
+        <ul><li><b>Recebimento e entrega do veículo</b> com foto, mesmo sem internet.</li><li><b>Estoque visual</b> com quantos dias de peça ainda restam, ranking das mais usadas e baixa automática ao usar a peça.</li><li><b>Nota fiscal</b> lida e conferida com a ordem de serviço.</li></ul></div>
+      <div><h3>Para a contratante</h3><p class="sub">Controle sem depender de cobrança</p>
+        <ul><li><b>Aprovação item a item</b>; o cliente direto aprova por link, sem login.</li><li><b>Aviso de foto repetida</b> e de peça que volta a dar problema em pouco tempo.</li><li><b>Histórico de cada placa</b> com fotos, peças, valores e responsáveis.</li></ul></div>
+      <div><h3>Para a gestão</h3><p class="sub">Decisão com número, não com opinião</p>
+        <ul><li><b>Painéis de tempo</b>: veículo parado, prazo de aprovação e prazo combinado cumprido.</li><li><b>Fatura mensal</b> automática, com a pagar, vencido e pago.</li><li><b>Power BI e PDF</b> prontos para a reunião de contrato, com acesso separado para cada perfil.</li></ul></div>
+    </div>
+
+    <div class="ins-tour">
+      <div class="cab c rv"><span class="eyebrow">Por dentro do NEXUM Inspect</span>
+        <h3>O sistema funcionando</h3>
+        <p>Telas reais da interface, com dados fictícios de demonstração.</p></div>
+      <div class="tour-abas rv" role="tablist" aria-label="Telas do NEXUM Inspect"><button role="tab" aria-selected="true" data-k="inspect-orcamento-os">Orçamento do serviço</button><button role="tab" aria-selected="false" data-k="inspect-orcamento-link">Link do cliente</button><button role="tab" aria-selected="false" data-k="inspect-painel">Painel</button><button role="tab" aria-selected="false" data-k="inspect-financeiro">Financeiro</button><button role="tab" aria-selected="false" data-k="inspect-paradas">Paradas</button><button role="tab" aria-selected="false" data-k="inspect-mobile">No celular</button></div>
+      <div class="tour-grid rv">
+        <div class="tour-txt" id="itour-txt" aria-live="polite"></div>
+        <div class="itour-quadro" id="itour-quadro"><div class="moldura"><div class="mbarra"><i></i><i></i><i></i><span>inspect.nexum</span></div>
+          <img id="itour-img" src="site/prints/inspect-orcamento-os.webp" width="2160" height="1650" alt="Tela de orçamento da ordem de serviço do NEXUM Inspect" loading="lazy"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEBIMENTO DO VEÍCULO -->
+<section id="recebimento" style="background:var(--claro)">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">Recebimento do veículo</span>
+      <h2>O carro entra com tudo registrado, e a avaria que já existia não vira conta da oficina</h2>
+      <p>Antes de começar o serviço, a oficina registra como o veículo chegou. Cada parte é opcional: a oficina usa só o que faz sentido para a rotina dela.</p>
+      <ul class="vant">
+        <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Avarias no desenho do carro</b><span>Um toque no ponto marca a avaria com número, tipo e até 6 fotos. A região do carro sai do próprio ponto marcado.</span></div></li>
+        <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Fotos da chegada por ângulo</b><span>Frente, traseira, laterais, painel ligado e interior, com data, hora e placa gravadas na imagem.</span></div></li>
+        <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Tanque, luzes e objetos</b><span>Combustível em frações, luzes acesas no painel e o que ficou dentro do carro.</span></div></li>
+        <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Ciência do cliente</b><span>O cliente assina na entrada ou toca em "Estou ciente" pelo link, vendo o desenho, as fotos e o tanque.</span></div></li>
+        <li><span class="ck"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Comparação na saída</b><span>KM rodado e combustível da chegada e da saída lado a lado no laudo.</span></div></li>
+      </ul>
+    </div>
+    <div class="rv d2">
+      <div class="receb" role="img" aria-label="Ilustração do recebimento de um veículo com duas avarias marcadas no desenho do carro, tanque pela metade e ciência do cliente">
+        <div class="os-cab"><div><b>Recebimento · QRX-4F21</b><small>Hatch prata · checklist de entrada</small></div><span class="os-chip ok">Cliente ciente</span></div>
+        <div class="receb-corpo">
+          <svg class="receb-carro" viewBox="0 0 140 260" aria-hidden="true">
+            <rect x="22" y="8" width="96" height="244" rx="40" fill="#EEF3F7" stroke="#9FB0C0" stroke-width="3"/>
+            <rect x="34" y="62" width="72" height="44" rx="12" fill="#D6E2EA" stroke="#9FB0C0" stroke-width="2"/>
+            <rect x="34" y="172" width="72" height="34" rx="12" fill="#D6E2EA" stroke="#9FB0C0" stroke-width="2"/>
+            <rect x="30" y="112" width="80" height="54" rx="6" fill="#fff" stroke="#C3D1DD" stroke-width="2"/>
+            <g fill="#4A5A6A"><rect x="12" y="46" width="12" height="34" rx="5"/><rect x="116" y="46" width="12" height="34" rx="5"/><rect x="12" y="184" width="12" height="34" rx="5"/><rect x="116" y="184" width="12" height="34" rx="5"/></g>
+            <g font-family="Manrope,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
+              <circle cx="52" cy="18" r="12" fill="#F2A33A" stroke="#fff" stroke-width="3"/><text x="52" y="23" fill="#0A1A2B">1</text>
+              <circle cx="118" cy="150" r="12" fill="#F2A33A" stroke="#fff" stroke-width="3"/><text x="118" y="155" fill="#0A1A2B">2</text>
+            </g>
+          </svg>
+          <div class="receb-lado">
+            <h4>Avarias na chegada</h4>
+            <div class="receb-av"><b>1</b><div><span>Risco no para-choque dianteiro</span><small>2 fotos</small></div></div>
+            <div class="receb-av"><b>2</b><div><span>Amassado na porta traseira direita</span><small>3 fotos</small></div></div>
+            <h4>Tanque</h4>
+            <div class="receb-tanque" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+            <small class="receb-leg">1/2 · com foto do painel</small>
+            <h4>Painel e objetos</h4>
+            <div class="receb-tags"><span>Luz do ABS acesa</span><span>Estepe</span><span>Macaco</span></div>
+          </div>
+        </div>
+        <div class="receb-pe"><svg class="ic"><use href="#i-shield-check"/></svg>Ciente da chegada: Maria S., por assinatura na entrada</div>
+      </div>
+      <p class="receb-nota">Ilustração com dados fictícios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS DA OFICINA -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="cab c rv"><span class="eyebrow">Recursos da oficina</span>
+      <h2>O dia a dia da oficina, do balcão ao pátio</h2>
+      <p>Ferramentas pensadas para a oficina trabalhar com menos mensagem solta e mais cliente voltando.</p></div>
+    <div class="grade g4">
+      <div class="rec m rv"><div class="ico"><svg class="ic"><use href="#i-message-circle"/></svg></div><h3>Orçamento pelo WhatsApp</h3><p>Link curto com a prévia da oficina, do carro e do valor. A mensagem já vai pronta, e o cliente confere as fotos e responde sem login.</p></div>
+      <div class="rec m rv d1"><div class="ico"><svg class="ic"><use href="#i-qr-code"/></svg></div><h3>Etiqueta de troca com QR</h3><p>Etiqueta impressa direto da OS, com a próxima troca por data e KM. O QR mostra ao cliente a próxima troca, os serviços feitos e o botão para agendar pelo WhatsApp.</p></div>
+      <div class="rec m rv d2"><div class="ico"><svg class="ic"><use href="#i-bell"/></svg></div><h3>Clientes para chamar</h3><p>Revisão vencida ou chegando e clientes que não voltam há meses, com a mensagem do WhatsApp pronta para enviar.</p></div>
+      <div class="rec m rv d3"><div class="ico"><svg class="ic"><use href="#i-layers"/></svg></div><h3>Modo TV do pátio</h3><p>Tela cheia para a TV da oficina: na fila, em serviço, conferência e pronto para retirar, com placa, box e mecânico.</p></div>
+
+      <div class="rec m rv"><div class="ico"><svg class="ic"><use href="#i-sparkles"/></svg></div><h3>Pesquisa de satisfação</h3><p>Com o carro pronto, o cliente dá uma nota de 1 a 5 pelo mesmo link. Nota baixa chega como aviso para a oficina ligar.</p></div>
+      <div class="rec m rv d1"><div class="ico"><svg class="ic"><use href="#i-package"/></svg></div><h3>Estoque visual</h3><p>Quantos dias de peça ainda restam, baixa automática ao usar na OS e sugestão do que comprar.</p></div>
+      <div class="rec m rv d2"><div class="ico"><svg class="ic"><use href="#i-receipt"/></svg></div><h3>Nota fiscal e financeiro</h3><p>O XML da NF-e é lido sozinho, a OS concluída entra na fatura do mês e o resumo mostra o que está a pagar, vencido e pago.</p></div>
+      <div class="rec m rv d3"><div class="ico"><svg class="ic"><use href="#i-clipboard-check"/></svg></div><h3>Assinatura na entrega</h3><p>Checklist de saída com a comparação da chegada, e o cliente assina na tela ao retirar o carro. O nome vai para o laudo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINHO DA OS (INSPECT) -->
+<section id="caminho" style="background:var(--claro)">
+  <div class="wrap">
+    <div class="cab c rv"><span class="eyebrow">Como funciona</span>
+      <h2>O caminho de cada carro na oficina</h2>
+      <p>Cada etapa tem um responsável, a hora registrada e a foto guardada. Nada é executado sem aprovação, e só o que foi aprovado vira tarefa do mecânico.</p></div>
+    <div class="passos lt seis-lt">
+      <div class="passo rv"><div class="n"><svg class="ic"><use href="#i-clipboard-check"/></svg></div><h3>Receber</h3><p>Checklist de entrada com avarias, fotos e tanque.</p></div>
+      <div class="passo rv d1"><div class="n"><svg class="ic"><use href="#i-wrench"/></svg></div><h3>Diagnosticar</h3><p>Peças e serviços com motivo, classificação e foto.</p></div>
+      <div class="passo rv d2"><div class="n"><svg class="ic"><use href="#i-message-circle"/></svg></div><h3>Aprovar</h3><p>O cliente aprova pelo link, ou a contratante item a item.</p></div>
+      <div class="passo rv d3"><div class="n"><svg class="ic"><use href="#i-smartphone"/></svg></div><h3>Executar</h3><p>O mecânico marca cada tarefa com foto, mesmo sem sinal.</p></div>
+      <div class="passo rv d4"><div class="n"><svg class="ic"><use href="#i-shield-check"/></svg></div><h3>Entregar</h3><p>Checklist de saída, comparação com a chegada e assinatura.</p></div>
+      <div class="passo rv d4"><div class="n"><svg class="ic"><use href="#i-qr-code"/></svg></div><h3>Chamar de volta</h3><p>Etiqueta com a próxima troca e lembrete para o cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEM MEDO DE TROCAR -->
+<section id="sem-medo">
+  <div class="wrap">
+    <div class="cab c rv"><span class="eyebrow">Sem medo de mudar</span>
+      <h2>Sair do papel e da planilha dá receio. Veja o que já está resolvido</h2>
+      <p>As três dúvidas que mais aparecem quando uma oficina pensa em trocar de sistema.</p></div>
+    <div class="grade">
+      <div class="rec rv"><div class="ico"><svg class="ic"><use href="#i-lock"/></svg></div><h3>"E se eu perder os dados?"</h3><p>O que a equipe registra no celular fica salvo no aparelho e sobe sozinho quando o sinal volta, sem duplicar nem se perder. Cada foto já sai com data, hora e placa gravadas na imagem.</p></div>
+      <div class="rec rv d1"><div class="ico"><svg class="ic"><use href="#i-users"/></svg></div><h3>"E se a equipe não aprender?"</h3><p>Cada pessoa vê só o menu da sua função: o mecânico abre o celular e encontra as tarefas da vez dele. Itens em lote e defeitos comuns em um toque deixam o checklist rápido.</p></div>
+      <div class="rec rv d2"><div class="ico"><svg class="ic"><use href="#i-file-text"/></svg></div><h3>"E se eu ficar preso ao sistema?"</h3><p>Os veículos entram por planilha Excel ou CSV, e o que você registra sai em laudos e relatórios em PDF e em dados prontos para o Power BI.</p></div>
+    </div>
+    <div class="proj-cta rv" style="color:var(--marinho)"><p style="color:var(--texto)">Ficou alguma dúvida? Conte como a sua oficina trabalha hoje e a gente mostra como fica no sistema.</p>
+      <a class="btn btn-esc" href="#contato" data-prod="NEXUM Inspect">Tirar minhas dúvidas <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+  </div>
+</section>
+
+<!-- CTA MEIO INSPECT -->
+<div class="meio"><div class="wrap">
+  <div><h2>Veja o NEXUM Inspect com a rotina da sua oficina</h2><p>Mostramos o recebimento do carro, o orçamento no WhatsApp e o celular do mecânico com um cenário parecido com o seu. Sem compromisso.</p></div>
+  <a class="btn btn-pri" href="#contato" data-prod="NEXUM Inspect">Agendar apresentação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
+</div></div>
 
 <!-- FLEET -->
 <section id="fleet">
@@ -932,10 +1113,10 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
       <h2>Como começar com a NEXUM</h2>
       <p>Um caminho simples, do primeiro contato à operação rodando.</p></div>
     <div class="passos">
-      <div class="passo rv"><div class="n"><svg class="ic"><use href="#i-message-circle"/></svg></div><h3>Conversa</h3><p>Entendemos a sua operação, o contrato e o que você precisa medir.</p></div>
-      <div class="passo rv d1"><div class="n"><svg class="ic"><use href="#i-clipboard-check"/></svg></div><h3>Demonstração</h3><p>Você vê o sistema com o seu cenário e define os módulos.</p></div>
-      <div class="passo rv d2"><div class="n"><svg class="ic"><use href="#i-route"/></svg></div><h3>Configuração</h3><p>Cadastro de rotas, passageiros, veículos, acessos e escala de turmas.</p></div>
-      <div class="passo rv d3"><div class="n"><svg class="ic"><use href="#i-bus"/></svg></div><h3>Operação</h3><p>Motoristas no aplicativo, gestão no painel e acompanhamento da equipe.</p></div>
+      <div class="passo rv"><div class="n"><svg class="ic"><use href="#i-message-circle"/></svg></div><h3>Conversa</h3><p>Entendemos a sua oficina ou operação e o que hoje dá mais trabalho.</p></div>
+      <div class="passo rv d1"><div class="n"><svg class="ic"><use href="#i-clipboard-check"/></svg></div><h3>Demonstração</h3><p>Você vê o sistema com o seu cenário e define o que vai usar.</p></div>
+      <div class="passo rv d2"><div class="n"><svg class="ic"><use href="#i-route"/></svg></div><h3>Configuração</h3><p>Cadastro de veículos, equipe e acessos e, no Fleet, rotas, passageiros e turmas.</p></div>
+      <div class="passo rv d3"><div class="n"><svg class="ic"><use href="#i-smartphone"/></svg></div><h3>Operação</h3><p>Equipe no celular, gestão no painel e acompanhamento da NEXUM.</p></div>
     </div>
   </div>
 </section>
@@ -972,67 +1153,6 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   <a class="btn btn-pri" href="#contato" data-prod="NEXUM Fleet">Agendar apresentação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
 </div></div>
 
-<!-- INSPECT -->
-<section id="inspect">
-  <div class="wrap">
-    <div class="ins-topo">
-      <div class="ins-txt rv"><span class="eyebrow">NEXUM Inspect</span>
-        <h2>Manutenção sem discussão: cada peça, foto e hora na mesma ordem de serviço</h2>
-        <p>Oficina e contratante trabalham no mesmo registro. Menos planilha e WhatsApp, mais prova para decidir e para cobrar.</p>
-        <ul class="ins-pontos">
-          <li><span class="b"><svg class="ic"><use href="#i-wallet"/></svg></span><div><b>Só o aprovado vira serviço</b><span>A contratante aprova ou contesta item a item, antes da execução.</span></div></li>
-          <li><span class="b"><svg class="ic"><use href="#i-camera"/></svg></span><div><b>Foto com carimbo dentro da imagem</b><span>Data, hora, placa e responsável gravados na própria foto.</span></div></li>
-          <li><span class="b"><svg class="ic"><use href="#i-timer"/></svg></span><div><b>Tempo medido em cada etapa</b><span>Veículo parado e prazo de aprovação à vista, sem cronometrar na mão.</span></div></li>
-        </ul>
-        <a class="btn btn-pri" href="#contato" data-prod="NEXUM Inspect">Quero ver o Inspect em ação <svg class="ic"><use href="#i-arrow-right"/></svg></a>
-      </div>
-      <div class="rv d1">
-        <div class="osv" role="group" aria-label="Exemplo de ordem de serviço do NEXUM Inspect">
-          <div class="os-cab"><div><b>OS 2481 · QWE-4F21</b><small>Caminhão-pipa · Parada preventiva</small></div><span class="os-chip" id="os-chip">Aguardando aprovação</span></div>
-          <ol class="os-etapas" aria-label="Etapas da ordem de serviço">
-            <li class="f">Agendada</li><li class="f">Entrada</li><li class="a">Orçamento</li><li>Execução</li><li>Saída</li><li>Faturada</li>
-          </ol>
-          <div class="os-corpo">
-            <div class="os-orc"><h4>Orçamento da oficina</h4>
-              <div id="os-itens"></div>
-              <div class="os-tot"><span>Total aprovado</span><div><b id="os-total">R$ 0,00</b><small id="os-cont"></small></div></div>
-            </div>
-            <div class="os-lado">
-              <div><h4>Evidência da entrada</h4>
-                <div class="os-foto" role="img" aria-label="Foto ilustrativa de um disco de freio com carimbo de data, hora e placa">
-                  <svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="52" r="38" fill="#5c6b7a"/><circle cx="80" cy="52" r="30" fill="#7d8c9a"/><circle cx="80" cy="52" r="10" fill="#26343f"/><g fill="#26343f"><circle cx="80" cy="30" r="3.5"/><circle cx="99" cy="41" r="3.5"/><circle cx="99" cy="63" r="3.5"/><circle cx="80" cy="74" r="3.5"/><circle cx="61" cy="63" r="3.5"/><circle cx="61" cy="41" r="3.5"/></g></svg>
-                  <i>22/10/2026 14:32 · QWE-4F21<br>Rafael M. · Oficina Central</i></div></div>
-              <div class="os-par"><b>2 d 04 h</b><small>veículo parado · prazo de 3 dias</small><div class="bar"><i></i></div></div>
-            </div>
-          </div>
-        </div>
-        <p class="os-nota">Exemplo ilustrativo com dados fictícios. Toque nos botões para aprovar ou contestar.</p>
-      </div>
-    </div>
-    <div class="ins-tres">
-      <div><h3>Para a oficina</h3><p class="sub">Menos digitação, menos retrabalho</p>
-        <ul><li><b>Vistoria de entrada e saída</b> com foto, mesmo sem internet.</li><li><b>Estoque visual</b> com quantos dias de peça ainda restam, ranking das mais usadas e baixa automática ao usar a peça.</li><li><b>Nota fiscal</b> lida e conferida com a ordem de serviço.</li></ul></div>
-      <div><h3>Para a contratante</h3><p class="sub">Controle sem depender de cobrança</p>
-        <ul><li><b>Aprovação item a item</b>; o cliente direto aprova por link, sem login.</li><li><b>Aviso de foto repetida</b> e de peça que volta a dar problema em pouco tempo.</li><li><b>Histórico de cada placa</b> com fotos, peças, valores e responsáveis.</li></ul></div>
-      <div><h3>Para a gestão</h3><p class="sub">Decisão com número, não com opinião</p>
-        <ul><li><b>Painéis de tempo</b>: veículo parado, prazo de aprovação e prazo combinado cumprido.</li><li><b>Fatura mensal</b> automática, com a pagar, vencido e pago.</li><li><b>Power BI e PDF</b> prontos para a reunião de contrato, com acesso separado para cada perfil.</li></ul></div>
-    </div>
-
-    <div class="ins-tour">
-      <div class="cab c rv"><span class="eyebrow">Por dentro do NEXUM Inspect</span>
-        <h3>O sistema funcionando</h3>
-        <p>Telas reais da interface, com dados fictícios de demonstração.</p></div>
-      <div class="tour-abas rv" role="tablist" aria-label="Telas do NEXUM Inspect"><button role="tab" aria-selected="true" data-k="inspect-orcamento-os">Orçamento do serviço</button><button role="tab" aria-selected="false" data-k="inspect-orcamento-link">Link do cliente</button><button role="tab" aria-selected="false" data-k="inspect-painel">Painel</button><button role="tab" aria-selected="false" data-k="inspect-financeiro">Financeiro</button><button role="tab" aria-selected="false" data-k="inspect-paradas">Paradas</button><button role="tab" aria-selected="false" data-k="inspect-mobile">No celular</button></div>
-      <div class="tour-grid rv">
-        <div class="tour-txt" id="itour-txt" aria-live="polite"></div>
-        <div class="itour-quadro" id="itour-quadro"><div class="moldura"><div class="mbarra"><i></i><i></i><i></i><span>inspect.nexum</span></div>
-          <img id="itour-img" src="site/prints/inspect-orcamento-os.webp" width="2160" height="1650" alt="Tela de orçamento da ordem de serviço do NEXUM Inspect" loading="lazy"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
 <!-- PROJETOS SOB MEDIDA -->
 <section id="projetos">
   <div class="wrap">
@@ -1046,15 +1166,16 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   </div>
 </section>
 
+<!-- PARA QUEM -->
 <section id="paraquem">
   <div class="wrap">
     <div class="cab c rv"><span class="eyebrow">Para quem</span>
       <h2>Feito para quem vive de veículo rodando</h2></div>
     <div class="quem">
-      <div class="pq rv"><svg class="ic"><use href="#i-route"/></svg><h3>Transportadoras</h3><p>Rotas, motoristas, rastreamento e medição do contrato com a contratante, em um só lugar.</p></div>
-      <div class="pq rv d1"><svg class="ic"><use href="#i-factory"/></svg><h3>Mineradoras e contratantes</h3><p>Visão própria para acompanhar a operação, auditar e aprovar a medição de serviços de terceiros.</p></div>
-      <div class="pq rv d2"><svg class="ic"><use href="#i-wrench"/></svg><h3>Oficinas</h3><p>Controle ordens de serviço, peças, estoque, notas fiscais e o histórico de cada cliente.</p></div>
-      <div class="pq rv d3"><svg class="ic"><use href="#i-truck"/></svg><h3>Locadoras e frotas</h3><p>Acompanhe cada parada, aprove orçamentos e saiba quanto tempo o veículo ficou sem rodar.</p></div>
+      <div class="pq rv"><svg class="ic"><use href="#i-wrench"/></svg><h3>Oficinas</h3><p>Controle ordens de serviço, peças, estoque, notas fiscais e o histórico de cada cliente.</p></div>
+      <div class="pq rv d1"><svg class="ic"><use href="#i-truck"/></svg><h3>Locadoras e frotas</h3><p>Acompanhe cada parada, aprove orçamentos e saiba quanto tempo o veículo ficou sem rodar.</p></div>
+      <div class="pq rv d2"><svg class="ic"><use href="#i-route"/></svg><h3>Transportadoras</h3><p>Rotas, motoristas, rastreamento e medição do contrato com a contratante, em um só lugar.</p></div>
+      <div class="pq rv d3"><svg class="ic"><use href="#i-factory"/></svg><h3>Mineradoras e contratantes</h3><p>Visão própria para acompanhar a operação, auditar e aprovar a medição de serviços de terceiros.</p></div>
     </div>
   </div>
 </section>
@@ -1096,6 +1217,10 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   <div class="wrap">
     <div class="cab c rv"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     <div class="faq rv">
+      <details><summary>O Inspect serve para oficina que atende cliente particular?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Sim. O cliente recebe o orçamento por um link no WhatsApp, vê as fotos e aprova ou recusa pelo celular. Oficinas que atendem empresas também usam a aprovação item a item pela contratante.</p></details>
+      <details><summary>O cliente precisa instalar alguma coisa para aprovar o orçamento?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Não. O link abre no navegador do celular, sem login e sem aplicativo. Pelo mesmo link ele confirma como o carro chegou e, no fim, avalia o atendimento.</p></details>
+      <details><summary>Dá para cadastrar os veículos que eu já tenho?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Sim. Os veículos podem entrar por planilha Excel ou CSV, sem digitar um por um.</p></details>
+      <details><summary>E se a minha equipe não tem costume com sistema?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Cada pessoa vê só o menu da sua função. O mecânico abre o celular e encontra as tarefas dele, com itens marcados em lote e defeitos comuns em um toque.</p></details>
       <details><summary>O sistema funciona sem internet?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Sim. No Fleet, o computador de bordo registra vistoria, viagem, embarques e posição no aparelho e envia tudo quando o sinal volta, sem duplicar. No Inspect, a vistoria e o registro de tarefas também ficam salvos no aparelho.</p></details>
       <details><summary>O sistema muda as minhas rotas sozinho?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Nunca. O sistema gera propostas em rascunho, o gestor revisa e aprova, e a versão anterior da rota fica arquivada. Rota ativa só muda com a sua decisão.</p></details>
       <details><summary>Como o Fleet lida com turnos e escalas diferentes?<svg class="ic"><use href="#i-chevron-down"/></svg></summary><p>Cada cliente configura os próprios regimes: turmas por letra (A a D) ou número (1 a 3), períodos como manhã, tarde e noite, e o rodízio entre turmas. A capacidade das rotas é controlada por turma.</p></details>
@@ -1115,7 +1240,7 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
   <div class="wrap">
     <div class="rv">
       <span class="eyebrow">Contato</span>
-      <h2>Vamos tirar a sua operação da planilha?</h2>
+      <h2>Vamos tirar a sua oficina ou operação da planilha?</h2>
       <p class="sub">Conte o seu cenário e a gente mostra, na prática, como o sistema encaixa no seu dia a dia.</p>
       <div class="canais">
         <a class="canal" id="cEmail" href="#"><span class="ico"><svg class="ic"><use href="#i-mail"/></svg></span><div><b>E-mail</b><span id="tEmail">contato@nexumsystems.com.br</span></div></a>
@@ -1137,14 +1262,14 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
       <div class="dois">
         <label>Tenho interesse em
           <select name="produto" id="produto">
-            <option>NEXUM Fleet</option><option>NEXUM Inspect</option><option>Os dois sistemas</option><option>Projeto sob medida</option><option>Outro assunto</option>
+            <option>NEXUM Inspect</option><option>NEXUM Fleet</option><option>Os dois sistemas</option><option>Projeto sob medida</option><option>Outro assunto</option>
           </select></label>
-        <label>Tamanho da frota
+        <label>Quantos veículos
           <select name="frota">
             <option>Prefiro informar depois</option><option>Até 10 veículos</option><option>11 a 50 veículos</option><option>51 a 200 veículos</option><option>Mais de 200 veículos</option>
           </select></label>
       </div>
-      <label>Conte um pouco do seu cenário<textarea name="msg" placeholder="Que tipo de operação, quantas rotas e passageiros, o que hoje dá mais trabalho…"></textarea></label>
+      <label>Conte um pouco do seu cenário<textarea name="msg" placeholder="Oficina ou operação, quantos veículos por mês, o que hoje dá mais trabalho…"></textarea></label>
       <button class="btn btn-pri" type="submit">Enviar mensagem <svg class="ic"><use href="#i-send"/></svg></button>
       <p class="ok-msg" id="ok" role="status"></p>
       <p class="peq">Ao enviar, abrimos o seu aplicativo de e-mail com a mensagem pronta. Usamos seus dados apenas para responder ao contato.</p>
@@ -1156,9 +1281,9 @@ footer{background:var(--marinho-900);color:rgba(255,255,255,.7);padding:64px 0 3
 <footer>
   <div class="wrap">
     <div class="rod">
-      <div><img src="site/logos/nexum-core-systems-escuro.svg" alt="NEXUM CORE Systems" width="200" height="51"><p>Sistemas de gestão para transporte coletivo, frotas e oficinas. Simples de usar, rigorosos nos registros.</p></div>
-      <div><h4>Produtos</h4><ul><li><a href="#fleet">NEXUM Fleet</a></li><li><a href="#inspect">NEXUM Inspect</a></li><li><a href="#projetos">Projetos sob medida</a></li></ul></div>
-      <div><h4>Empresa</h4><ul><li><a href="#dores">O problema que resolvemos</a></li><li><a href="#fluxo">Como funciona</a></li><li><a href="#paraquem">Para quem</a></li></ul></div>
+      <div><img src="site/logos/nexum-core-systems-escuro.svg" alt="NEXUM CORE Systems" width="200" height="51"><p>Sistemas de gestão para oficinas, frotas e transporte coletivo. Simples de usar, rigorosos nos registros.</p></div>
+      <div><h4>Produtos</h4><ul><li><a href="#inspect">NEXUM Inspect</a></li><li><a href="#fleet">NEXUM Fleet</a></li><li><a href="#projetos">Projetos sob medida</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#dores">O problema que resolvemos</a></li><li><a href="#caminho">Como funciona</a></li><li><a href="#paraquem">Para quem</a></li></ul></div>
       <div><h4>Ajuda</h4><ul><li><a href="#faq">Perguntas frequentes</a></li><li><a href="#contato">Contato</a></li></ul></div>
     </div>
     <div class="rod-fim"><span>© <span id="ano">2026</span> NEXUM CORE Systems. Todos os direitos reservados.</span><span>Feito com o NEXUM Design System</span></div>
