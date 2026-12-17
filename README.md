@@ -2,8 +2,8 @@
 
 <img src="site/logos/nexum-systems-claro.svg" alt="NEXUM Systems" height="72">
 
-### Sistemas de gestão para transporte coletivo, frotas e oficinas
-**Rotas, passageiros, rastreamento, checklist com prova em foto, ordens de serviço e medição de contrato.** Tudo no mesmo registro, funcionando até sem sinal.
+### Sistemas de gestão para oficinas, frotas e transporte coletivo
+**Gestão da manutenção da oficina, checklist com prova em foto, ordens de serviço, rotas, passageiros, rastreamento e medição de contrato.** Tudo no mesmo registro, funcionando até sem sinal.
 
 </div>
 
@@ -17,20 +17,21 @@ A página é estática: um único `index.html` (HTML, CSS e JavaScript), sem bui
 
 ## Os produtos
 
+### NEXUM Inspect
+Tudo o que a oficina precisa para a gestão da manutenção, do recebimento do veículo à entrega. É o produto em destaque no site.
+
+- Recebimento do veículo: avarias no desenho do carro, fotos por ângulo, tanque, luzes, objetos e ciência do cliente
+- Orçamento por link no WhatsApp, aprovado pelo cliente sem login, ou item a item pela contratante
+- Foto com carimbo de hora, GPS e placa, com alerta de foto repetida
+- Etiqueta de troca com QR, clientes para chamar, Modo TV do pátio e pesquisa de satisfação
+- Estoque, nota fiscal por XML, fatura mensal e histórico de cada veículo
+
 ### NEXUM Fleet
 Frota, telemetria e gestão de passageiros do transporte coletivo, vendido em módulos.
 
 - **Gestão de passageiros:** rotas no mapa, pontos de embarque, otimização por base com aprovação do gestor, cota por turma com overbooking, cadastro público e portal do passageiro.
 - **Frota e operação:** computador de bordo Android com checklist, parte diária e embarque por crachá, funcionando offline; medição do contrato por rota e dia; visão própria para a contratante.
 - **Rastreamento:** mapa online com satélite, trajeto, paradas, excesso de velocidade, cercas e central de relatórios com exportação em Excel.
-
-### NEXUM Inspect
-Checklist de inspeção, ordens de serviço e manutenção de frota, com oficina e contratante no mesmo registro.
-
-- Checklist de entrada, saída e inspeção, com parecer Apto, Ressalvas ou Inapto
-- Foto com carimbo de hora, GPS e placa, com alerta de foto repetida
-- Orçamento aprovado item a item e catálogo padronizado de peças e mão de obra
-- Estoque, nota fiscal por XML, fatura mensal e histórico de cada veículo
 
 ### Projetos sob medida
 Dashboards em Power BI, integrações com rastreadores e automações para o setor do cliente.
