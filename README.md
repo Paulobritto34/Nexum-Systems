@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="site/logos/nexum-systems-claro.svg" alt="NEXUM Systems" height="72">
+<img src="site/logos/nexum-core-systems-claro.svg" alt="NEXUM CORE Systems" height="72">
 
 ### Sistemas de gestão para oficinas, frotas e transporte coletivo
 **Gestão da manutenção da oficina, checklist com prova em foto, ordens de serviço, rotas, passageiros, rastreamento e medição de contrato.** Tudo no mesmo registro, funcionando até sem sinal.
@@ -11,7 +11,7 @@
 
 ## Sobre este repositório
 
-Este é o site institucional e comercial da **NEXUM Systems**. Ele apresenta os produtos da empresa, mostra como funcionam e reúne os canais para pedir uma apresentação.
+Este é o site institucional e comercial da **NEXUM CORE Systems**. Ele apresenta os produtos da empresa, mostra como funcionam e reúne os canais para pedir uma apresentação.
 
 A página é estática: um único `index.html` (HTML, CSS e JavaScript), sem build e sem dependências externas. Fontes, logotipos e ícones ficam na pasta `site/`, então nada é carregado de terceiros.
 
@@ -41,7 +41,7 @@ Dashboards em Power BI, integrações com rastreadores e automações para o set
 | Caminho | O que é |
 |---|---|
 | [`index.html`](index.html) | A página inteira: estilos, conteúdo e scripts |
-| [`site/logos/`](site/logos) | Logotipos NEXUM Systems, Fleet e Inspect, em versão clara e escura |
+| [`site/logos/`](site/logos) | Logotipos NEXUM CORE Systems, Fleet e Inspect, em versão clara e escura |
 | [`site/fontes/`](site/fontes) | Manrope e Inter, hospedadas localmente |
 | [`site/nexum-icone.svg`](site/nexum-icone.svg) e [`site/nexum-simbolo.svg`](site/nexum-simbolo.svg) | Ícone da aba e símbolo da marca |
 | [`NEXUM_GitHub.bat`](NEXUM_GitHub.bat) | Atalho para Windows que envia as alterações ao GitHub |
@@ -108,12 +108,12 @@ A página segue o **NEXUM Design System**: tipografia Manrope e Inter, ícones e
 
 ## Direitos
 
-© NEXUM Systems. Todos os direitos reservados. O nome, os logotipos e o conteúdo desta página são da NEXUM Systems e não podem ser reutilizados sem autorização.
+© NEXUM CORE Systems. Todos os direitos reservados. O nome, os logotipos e o conteúdo desta página são da NEXUM CORE Systems e não podem ser reutilizados sem autorização.
 
 ---
 
 <div align="center">
 
-**NEXUM Systems** · Feito com o NEXUM Design System
+**NEXUM CORE Systems** · Feito com o NEXUM Design System
 
 </div>
