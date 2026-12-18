@@ -6,7 +6,7 @@ O site apresenta o Nexum Inspect, o Nexum Fleet e o desenvolvimento de sistemas 
 |---|---|---|
 | Início | `index.html` | Apresenta o Inspect, seguido da oferta sob medida e de um acesso ao Fleet. |
 | Nexum Inspect | `inspect/index.html` | Explica o atendimento de manutenção, da entrada à entrega. |
-| Nexum Fleet | `fleet/index.html` | Explica a operação de transporte, do planejamento à medição. |
+| Nexum Fleet | `fleet/index.html` | Apresenta a gestão de transporte coletivo: rotas, frota e passageiros, com roteirização como diferencial. |
 | Identidade e componentes | `site/nexum-web.css` | Estilos comuns; ativos locais em `site/`. |
 
 ## Editar e conferir
@@ -14,6 +14,12 @@ O site apresenta o Nexum Inspect, o Nexum Fleet e o desenvolvimento de sistemas 
 Sirva a raiz do repositório com um servidor HTTP local (por exemplo, `python -m http.server 8000 --bind 127.0.0.1`) e abra `http://127.0.0.1:8000/`. Confira a home e as duas páginas de produto em computador e celular. Verifique teclado, links, caminhos relativos, modo de movimento reduzido e se os fluxos de demonstração continuam compreensíveis sem animações. O formulário da home apenas abre um rascunho no aplicativo de e-mail; não coleta os dados no site.
 
 Ao mudar uma promessa, atualize a página do produto e o resumo da home se ele também for afetado. Mostre apenas telas que possam ser publicadas, com dados fictícios ou removidos. Identifique ilustrações como demonstração. Para o Inspect, mantenha a distinção entre o PWA pelo navegador e um APK; entre o código de acesso por e-mail e uma conta do cliente; e entre comprovante sem valor fiscal e nota fiscal.
+
+## Como apresentar o Fleet
+
+O Fleet é um sistema de gestão de transporte coletivo. O roteirizador integrado cria rotas do zero e simula otimizações nas rotas existentes, com revisão humana antes de aplicar mudanças. Frota, passageiros e embarques conectam o planejamento à operação; a medição fecha o fluxo.
+
+O produto já recebe dados de localização por fontes compatíveis, como o GPS do aparelho de bordo, rastreadores e integrações de telemetria. Confirme a compatibilidade e a cobertura antes de prometer uma instalação. Não anuncie rastreamento avulso como oferta pronta. A fonte técnica é o README do repositório do Fleet e os documentos de arquitetura e regras de negócio, em `docs/`.
 
 ## Publicação
 
