@@ -19,3 +19,75 @@ h1,h2,h3{font-family:var(--font-heading);line-height:1.14;letter-spacing:-.037em
 
 
 .fleet-preview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#ebf5f3;min-height:162px}.fleet-preview svg{display:block;width:100%;height:100%;min-height:162px}.fleet-label{position:absolute;left:14px;top:13px;display:grid;gap:1px;background:#fff;border:1px solid var(--line);font-size:.73rem;color:var(--muted);border-radius:9px;padding:7px 12px}.fleet-label b{color:var(--navy)}@media(max-width:660px){.topbar .nav>nav{order:3;flex-basis:100%}.topbar .nav>nav .nav-links{justify-content:space-between}}
+
+/* NEXUM Design System: navigation and brand surfaces, with light reading areas. */
+:root{
+  --deep:#203056;
+  --ink:#142b45;
+  --muted:#526273;
+  --teal:#147d92;
+  --mint:#35b7a4;
+  --pale:#eefaf8;
+  --brand-blue:#dce8f1;
+  --brand-green:#d3f3ee;
+  --brand-petrol-dark:#0b4f5d;
+  --brand-light-text:#dce8f1;
+}
+body{background:var(--wash)}
+.topbar{background:var(--navy);color:#fff;border-bottom-color:#2b5b85}
+.topbar .nav-links a{color:#f3f8f8}
+.topbar .nav-links a:hover,.topbar .nav-links a[aria-current=page]{color:var(--mint)}
+.topbar :focus-visible,.home .hero :focus-visible,.home .portfolio :focus-visible,
+.home .contact-shell :focus-visible,.fleet-page .fleet-hero :focus-visible,
+.fleet-page .fleet-routing :focus-visible,.footer :focus-visible{outline-color:#a9e5dc}
+.topbar .btn-primary,.home .hero .btn-primary,.home .contact-shell .btn-primary,
+.fleet-page .fleet-hero .btn-primary,.fleet-page .fleet-routing .btn-primary{
+  background:var(--mint);color:var(--navy);border-color:var(--mint)
+}
+.topbar .btn-primary:hover,.home .hero .btn-primary:hover,.home .contact-shell .btn-primary:hover,
+.fleet-page .fleet-hero .btn-primary:hover,.fleet-page .fleet-routing .btn-primary:hover{
+  background:#a9e5dc;border-color:#a9e5dc
+}
+.btn-primary:hover{background:#0f6475}
+.home .hero{background:radial-gradient(ellipse at 82% 25%,var(--brand-petrol-dark),transparent 59%),linear-gradient(145deg,#0a1a2b,var(--navy))}
+.home .hero .eyebrow{color:var(--mint)}
+.band{background:var(--brand-blue);border-bottom-color:#b5cde0}
+.home #inspect{background:var(--brand-blue)}
+.home .showcase{background:linear-gradient(125deg,var(--pale),var(--brand-green));border-color:#a9d4d5}
+.home .showcase .label,.home .feature-index{background:var(--brand-green);color:#0f6475}
+.home #projetos{background:var(--pale)}
+.home .services .card{border-top:3px solid var(--teal)}
+.home #produtos{background:var(--brand-blue)}
+.home .portfolio{background:var(--navy);border-color:#2b5b85;color:#fff}
+.home .portfolio .muted{color:var(--brand-light-text)}
+.home .portfolio .btn-secondary,.fleet-page .fleet-routing .btn-secondary{border-color:#7fa6c4;color:#fff}
+.home .portfolio .btn-secondary:hover,.fleet-page .fleet-routing .btn-secondary:hover{background:#203056;border-color:#a9e5dc}
+.home .fleet-preview{background:var(--deep);border-color:#4a7fa8}
+.home .fleet-preview svg > path:first-child{stroke:#4a7fa8}
+.home .fleet-preview svg > path:nth-child(2),.home .fleet-preview svg > g{stroke:var(--mint)}
+.home .fleet-preview svg > g{fill:var(--deep)}
+.home .fleet-label{background:var(--navy);color:var(--brand-light-text);border-color:#4a7fa8}
+.home .fleet-label b{color:#a9e5dc}
+.home #contato{background:var(--brand-green)}
+.home .contact-shell{background:linear-gradient(130deg,var(--navy),var(--brand-petrol-dark))}
+.home .contact-shell input:focus-visible,.home .contact-shell select:focus-visible,.home .contact-shell textarea:focus-visible{outline-color:#0f6475}
+.inspect-page .inspect-hero,.fleet-page .fleet-hero{background:radial-gradient(ellipse at 85% 20%,var(--brand-petrol-dark),transparent 67%),linear-gradient(130deg,#0a1a2b,var(--navy))}
+.inspect-page .in-tour{background:var(--pale)}
+.inspect-page #telas{background:var(--brand-blue)}
+.inspect-page [aria-labelledby="equipes-titulo"]{background:var(--wash)}
+.inspect-page [aria-labelledby="offline-titulo"]{background:var(--brand-green)}
+.inspect-page [aria-labelledby="faq-titulo"]{background:var(--pale)}
+.fleet-page main{background:var(--brand-blue)}
+.fleet-page .fleet-map .fleet-trace{stroke:var(--mint)}
+.fleet-page .fleet-strip div{border-inline-start-color:#0f6475}
+.fleet-page .fleet-routing{background:var(--navy);color:#fff}
+.fleet-page .fleet-routing .section-head p{color:var(--brand-light-text)}
+.fleet-page .fleet-routing .section-head .eyebrow,.fleet-page .fleet-hero .eyebrow{color:var(--mint)}
+.fleet-page .fleet-routing .fleet-route-card,.fleet-page .fleet-routing .fleet-comparison{color:var(--navy)}
+.fleet-page .fleet-routing .fleet-route-card{background:var(--wash)}
+.fleet-page .fleet-routing .fleet-comparison{background:var(--pale)}
+.fleet-page #fluxo,.fleet-page #implantacao{background:var(--pale)}
+.fleet-page #modulos{background:var(--brand-blue)}
+.fleet-page #equipes{background:var(--brand-green)}
+.fleet-page #telas{background:var(--brand-blue)}
+.footer{background:var(--navy)}
