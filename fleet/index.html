@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142b45">
-<meta name="description" content="NEXUM Fleet conecta planejamento de rotas, operação a bordo, rastreamento de veículos e medição do transporte em um só fluxo.">
-<title>NEXUM Fleet | Rotas, frota e transporte coletivo</title>
+<meta name="description" content="Crie rotas de transporte do zero e otimize as existentes com o Nexum Fleet. Compare demanda, lotação, tempo e distância antes de mudar a operação.">
+<title>NEXUM Fleet | Roteirização e otimização de rotas</title>
 <link rel="icon" type="image/svg+xml" href="../site/nexum-icone.svg">
 <link rel="stylesheet" href="../site/nexum-web.css">
 <style>
@@ -76,6 +76,19 @@
   .fleet-capture figcaption { display:block; padding:.9rem 1rem 1rem; color:#36536a; }
   .fleet-capture figcaption strong { display:block; color:#142b45; }
   .fleet-cta { margin-top:1.45rem; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+  .fleet-routing { padding-block:clamp(2.7rem,6vw,5rem); }
+  .fleet-routing .section-head { max-width:790px; }
+  .fleet-routing .fleet-module { border-top:3px solid #147d92; }
+  .fleet-route-card .muted { margin:.2rem 0; }
+  .fleet-route-card ul { margin:.35rem 0 0; }
+  .fleet-comparison { margin-top:1.3rem; padding:clamp(1rem,3vw,1.75rem); background:#eaf5f4; border:1px solid #c9dfe1; border-radius:1.15rem; }
+  .fleet-comparison h3 { margin:.4rem 0 .15rem; }
+  .fleet-comparison > p { color:#36536a; max-width:75ch; }
+  .fleet-compare-table { width:100%; border-collapse:collapse; margin:.85rem 0 .35rem; color:#142b45; font-size:clamp(.82rem,2vw,1rem); font-variant-numeric:tabular-nums; }
+  .fleet-compare-table th,.fleet-compare-table td { padding:.6rem .38rem; border-bottom:1px solid #c5dbe0; text-align:center; }
+  .fleet-compare-table th:first-child { text-align:left; }
+  .fleet-compare-table thead th { color:#115d59; }
+  .fleet-compare-table strong { color:#115d59; }
   .fleet-scenario-label { display:inline-flex; align-items:center; gap:.44rem; border:1px solid #bdd8d8; background:#eff9f7; color:#115d59; padding:.3rem .65rem; border-radius:99px; font-size:.78rem; font-weight:800; }
   .fleet-phase .fleet-decision { margin:1rem 0 0; padding:.75rem .9rem; border-inline-start:3px solid #147d92; background:#edf7f6; border-radius:0 .6rem .6rem 0; }
   .fleet-decision strong { display:block; color:#142b45; }
@@ -116,9 +129,9 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">NEXUM Fleet · Gestão de transporte</p>
-        <h1>Do embarque à medição do contrato.</h1>
-        <p>Planeje o transporte com dados de embarque, acompanhe a viagem e confira quais quilômetros entram na medição do contrato.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Solicitar demonstração</a><a class="btn btn-secondary" href="#fluxo">Ver uma viagem no Fleet</a></div>
+        <h1>Crie rotas do zero. Melhore as que já existem.</h1>
+        <p>Planeje o transporte de equipes a partir da demanda real. Compare lotação, tempo e distância para decidir quais rotas colocar em operação.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Solicitar demonstração</a><a class="btn btn-secondary" href="#roteirizacao">Ver como o Fleet planeja rotas</a></div>
       </div>
       <figure class="fleet-map hero-art">
         <svg viewBox="0 0 560 353" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -142,17 +155,64 @@
     </div>
   </section>
   <div class="wrap fleet-strip" aria-label="Frentes do Fleet">
-    <div><strong>Planejamento de rotas</strong>Por base, turno e ponto de embarque.</div>
-    <div><strong>Operação registrada a bordo</strong>Com sincronização quando a conexão voltar.</div>
-    <div><strong>Medição por rota e por dia</strong>Com tolerância, análise e fechamento.</div>
+    <div><strong>Roteirização do zero</strong>Dos endereços e regiões às primeiras rotas.</div>
+    <div><strong>Otimização de rotas existentes</strong>Compare cenários antes de mudar as paradas.</div>
+    <div><strong>Do plano à operação</strong>Registros de bordo, rastreamento e medição.</div>
   </div>
+
+  <section class="section fleet-routing" id="roteirizacao" aria-labelledby="titulo-roteirizacao">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Roteirização e otimização</p>
+        <h2 id="titulo-roteirizacao">Crie uma operação do zero ou melhore as rotas que já rodam.</h2>
+        <p>Uma rota mais curta nem sempre é a melhor: pode lotar um veículo ou alongar a viagem de quem embarca primeiro. O Fleet ajuda a comparar cenários antes de mudar a operação.</p>
+      </header>
+      <div class="grid-2">
+        <article class="card fleet-module fleet-route-card">
+          <span class="fleet-tag">Nova operação</span>
+          <h3>Roteirize do zero</h3>
+          <p class="muted">Vai atender uma unidade ou abrir um turno? Comece pelos endereços cadastrados ou desenhe no mapa a região que precisa de transporte.</p>
+          <ul>
+            <li>Informe o destino, a capacidade e os limites de tempo e distância.</li>
+            <li>Compare propostas de atendimento e veja quais rotas ficam fora dos limites.</li>
+            <li>Aprove a proposta para criar rotas em rascunho. Revise as paradas e ative quando estiver pronto, sem mover passageiros automaticamente.</li>
+          </ul>
+        </article>
+        <article class="card fleet-module fleet-route-card">
+          <span class="fleet-tag">Operação existente</span>
+          <h3>Otimize o que já está rodando</h3>
+          <p class="muted">Uma linha lota e a vizinha costuma sair com lugares livres? Compare os cadastros com os registros de embarque e simule a redistribuição de paradas.</p>
+          <ul>
+            <li>Veja onde uma parada pode encaixar e como isso muda a lotação e a duração de cada rota.</li>
+            <li>Compare o cenário atual e a proposta no mapa, com as novas distâncias e os limites que cada rota precisa respeitar.</li>
+            <li>Aplique o ajuste só depois da aprovação da equipe.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="fleet-comparison">
+        <span class="fleet-scenario-label">Comparação ilustrativa · dados fictícios</span>
+        <h3>Uma parada muda de rota. O que mais muda?</h3>
+        <p>O planejador testa passar uma parada da linha mais cheia para uma vizinha, sem eliminar o ponto de embarque.</p>
+        <table class="fleet-compare-table" aria-label="Comparação ilustrativa entre as rotas atuais e o cenário simulado">
+          <thead><tr><th scope="col">Indicador</th><th scope="col">Atual</th><th scope="col">Simulação</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Distância somada das duas rotas</th><td>70 km</td><td><strong>62 km</strong></td></tr>
+            <tr><th scope="row">Duração da rota mais longa</th><td>48 min</td><td>55 min</td></tr>
+            <tr><th scope="row">Pico na linha mais cheia</th><td>41 / 40 lugares</td><td><strong>38 / 40 lugares</strong></td></tr>
+          </tbody>
+        </table>
+        <p><strong>O que a equipe decide:</strong> a proposta reduz a distância e tira a pressão da linha mais cheia, mas aumenta o tempo da rota mais longa. Vale conferir se os 55 minutos cabem no horário e no limite de viagem antes de aprovar. Os valores não são promessa de economia.</p>
+      </div>
+      <div class="fleet-cta"><a class="btn btn-primary" href="../?assunto=fleet#contato">Conversar sobre minhas rotas</a><a class="btn btn-secondary" href="#fluxo">Ver como o plano vira operação</a></div>
+    </div>
+  </section>
 
   <section class="section section-alt" id="fluxo">
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Do início ao fechamento</p>
         <h2>Uma viagem, quatro momentos de decisão.</h2>
-        <p class="muted">Veja como uma equipe usa o Fleet no turno das 6h: da lotação que não apareceu no cadastro ao desvio de quilometragem no fechamento.</p><span class="fleet-scenario-label">Exemplo ilustrativo · dados fictícios</span>
+        <p class="muted">Acompanhe o turno das 6h: a equipe detecta um problema de lotação, ajusta o planejamento e acompanha a viagem até o fechamento.</p><span class="fleet-scenario-label">Exemplo ilustrativo · dados fictícios</span>
       </header>
       <div class="fleet-tabs" id="fleet-controles" role="group" aria-label="Etapas da viagem" hidden>
         <button type="button" data-fase="0" aria-controls="fleet-f1" aria-pressed="true"><span>01</span>Planejar</button>
@@ -223,10 +283,10 @@
 
   <section class="section" id="modulos">
     <div class="wrap">
-      <header class="section-head"><p class="eyebrow">Módulos</p><h2>Comece com a frota. Adicione passageiros quando precisar.</h2><p class="muted">O módulo de passageiros usa os registros de veículos, motoristas e posições da base de frota e telemetria.</p></header>
+      <header class="section-head"><p class="eyebrow">Módulos</p><h2>O que apoia o planejamento no dia a dia.</h2><p class="muted">O módulo de passageiros usa os registros de veículos, motoristas e posições da base de frota e telemetria.</p></header>
       <div class="grid-2">
         <article class="card fleet-module"><span class="fleet-tag">Base da plataforma</span><h3>Frota e Telemetria</h3><p>Para operações que precisam acompanhar veículos, registrar viagens e tratar ocorrências da frota.</p><ul class="fleet-points"><li>Controle de veículos, motoristas e rastreadores.</li><li>Última posição, histórico de trajeto, períodos de parada e alertas.</li><li>Checklist diário, parte diária de viagem e acompanhamento de não conformidades.</li></ul></article>
-        <article class="card fleet-module"><span class="fleet-tag">Módulo complementar</span><h3>Gestão de Passageiros</h3><p>Para o transporte coletivo contratado, como o deslocamento de equipes entre bases e turnos.</p><ul class="fleet-points"><li>Mapas de rotas, horários, pontos, passageiros e solicitações de mudança.</li><li>Otimização de rotas, acompanhamento de SLA e embarque identificado.</li><li>Consulta pelo passageiro e medição para transportadora e contratante.</li></ul></article>
+        <article class="card fleet-module"><span class="fleet-tag">Módulo complementar</span><h3>Gestão de Passageiros</h3><p>Para o transporte coletivo contratado, como o deslocamento de equipes entre bases e turnos.</p><ul class="fleet-points"><li>Mapas de rotas, horários, pontos, passageiros e solicitações de mudança.</li><li>Acompanhamento dos prazos do contrato e registros de embarque identificado.</li><li>Consulta pelo passageiro e medição para transportadora e contratante.</li></ul></article>
       </div>
     </div>
   </section>
