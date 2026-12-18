@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#142B45">
 <link rel="icon" type="image/svg+xml" href="../site/nexum-icone.svg">
 <link rel="stylesheet" href="../site/nexum-web.css">
+<script src="carro-angulos.js" defer></script>
 <style>
 .inspect-page{--in-navy:#142b45;--in-darker:#0d2137;--in-teal:#006f64;--in-mint:#85dec9;--in-soft:#f1f6f7;--in-line:#d6e4e7;--in-text:#29445b;overflow-wrap:anywhere}
 .inspect-page :is(h1,h2,h3,p,figure){margin-block-start:0}
@@ -77,12 +78,21 @@
 .in-scene{color:#fff;background:radial-gradient(ellipse at top right,#214f62,transparent 65%),#16354d;min-height:230px;border-radius:15px;padding:16px;display:grid;align-content:center;gap:11px;overflow:hidden}
 .in-scene-title{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#d3eeef;font-size:.77rem;font-weight:800;letter-spacing:.015em}
 .in-scene-title small{color:#bde1e3;font-size:.69rem;font-weight:700}
-.in-car{position:relative;width:100%;max-width:530px;margin:10px auto 12px;border-radius:12px;overflow:hidden;background:#112e47;isolation:isolate}
+.in-car-controls{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 7px}
+.in-car-controls button{flex:1 1 0;min-height:44px;min-width:61px;padding:5px 4px;border-radius:8px;border:1px solid #6d97a7;background:#15334b;color:#edf9fa;font:750 .73rem/1.15 Inter,sans-serif;cursor:pointer}
+.in-car-controls button[aria-pressed=true]{background:#b6efe3;color:#102b43;border-color:#b6efe3}
+.in-car-controls button:not([aria-pressed=true]):hover{background:#285069}
+.in-car-controls button:focus-visible{outline:2px solid #a9e5dc;outline-offset:2px}
+.in-scene p.in-car-status{margin:4px 0 0;color:#c1dce2;font-size:.72rem;line-height:1.35}
+.in-car{position:relative;width:100%;max-width:530px;margin:8px auto 10px;aspect-ratio:544 / 298;border-radius:12px;overflow:hidden;background:#102a41;isolation:isolate}
+.in-car-art{position:absolute;width:100%;top:50%;translate:0 -50%;aspect-ratio:544 / 298}
+.in-car-art.in-car-perspective{aspect-ratio:768 / 370}
 .in-car img{display:block;width:100%;height:auto}
-.in-car .mark{position:absolute;display:grid;place-items:center;width:clamp(19px,4.8vw,24px);aspect-ratio:1;border:1.5px solid #d4fff5;border-radius:50%;background:#0b4f5d;color:#fff;font:800 .72rem/1 Inter,sans-serif;box-shadow:0 0 0 3px #8fe9d8a8,0 2px 6px #0a1a2b4d}
-.in-car .mark-door{left:48%;top:53%}
-.in-car .mark-fender{left:70.5%;top:48%}
+.in-car .mark{position:absolute;left:var(--marker-x);top:var(--marker-y);translate:-50% -50%;display:grid;place-items:center;width:clamp(19px,4.8vw,24px);aspect-ratio:1;border:1.5px solid #d4fff5;border-radius:50%;background:#0b4f5d;color:#fff;font:800 .72rem/1 Inter,sans-serif;box-shadow:0 0 0 3px #8fe9d8a8,0 2px 6px #0a1a2b4d}
 .in-scene-row .in-damage-index{display:inline-grid;place-items:center;width:1.15rem;aspect-ratio:1;margin-inline-end:.35rem;border-radius:50%;background:#0b4f5d;color:#fff;font-size:.67rem;vertical-align:middle}
+.in-scene p.in-car-empty{margin:0;padding:9px 10px;color:#dce8f1;border:1px solid #688d9e;border-radius:8px;font-size:.8rem}
+.in-fuel{margin-top:6px}
+@media(max-width:450px){.in-car-controls button{flex-basis:27%}}
 .in-tour-panel.in-animate .mark{animation:in-marker .6s ease-out both;transform-origin:center;transform-box:fill-box}
 .in-tour-panel.in-animate .mark:last-child{animation-delay:.1s}
 @keyframes in-marker{from{transform:scale(.45);opacity:.5}to{transform:scale(1);opacity:1}}
@@ -211,14 +221,76 @@
       </div>
       <article class="in-tour-panel" id="inspect-receber">
         <div><span class="label">01 · Recebimento</span><h3>Registre como o veículo chegou</h3><p>No checklist de entrada, registre avarias, fotografe o veículo de vários ângulos e anote a quilometragem, o nível de combustível, as luzes e os objetos deixados no carro. Esses registros ficam vinculados à OS.</p><ul class="in-details"><li>Marque o ponto da avaria no desenho e anexe a foto.</li><li>Registre acessórios e itens recebidos com o veículo.</li><li>Se necessário, peça ao cliente que confirme a ciência do registro de entrada.</li></ul></div>
-        <div class="in-scene" aria-hidden="true">
+        <div class="in-scene in-vehicle-demo" data-vehicle-demo>
           <div class="in-scene-title"><span>Entrada · mapa de avarias</span><small>Ilustração</small></div>
-          <div id="inspect-car-map" class="in-car">
-            <img src="carro-recebimento.webp" width="768" height="370" loading="lazy" decoding="async" alt="">
-            <span class="mark mark-door">1</span>
-            <span class="mark mark-fender">2</span>
+          <div class="in-car-controls" role="group" aria-label="Ângulos do veículo" hidden>
+            <button type="button" data-car-angle="perspectiva" aria-controls="inspect-car-perspectiva" aria-pressed="true" aria-label="Perspectiva 3/4">3/4</button>
+            <button type="button" data-car-angle="frente" aria-controls="inspect-car-frente" aria-pressed="false">Frente</button>
+            <button type="button" data-car-angle="traseira" aria-controls="inspect-car-traseira" aria-pressed="false">Traseira</button>
+            <button type="button" data-car-angle="esquerda" aria-controls="inspect-car-esquerda" aria-pressed="false">Esquerda</button>
+            <button type="button" data-car-angle="direita" aria-controls="inspect-car-direita" aria-pressed="false">Direita</button>
           </div>
-          <div class="in-scene-rows"><div class="in-scene-row"><strong><span class="in-damage-index">1</span>Porta dianteira</strong><em>Risco · com foto</em></div><div class="in-scene-row"><strong><span class="in-damage-index">2</span>Para-lama dianteiro</strong><em>Amassado · com foto</em></div><div class="in-scene-row"><strong>Combustível</strong><em>½ tanque</em></div></div>
+          <p class="in-car-status" data-car-status aria-live="polite" hidden>Perspectiva 3/4 · 2 avarias ilustradas</p>
+          <div id="inspect-car-map">
+            <div id="inspect-car-perspectiva" data-car-view="perspectiva" data-view-label="Perspectiva 3/4" data-view-count="2">
+              <div class="in-car">
+                <div class="in-car-art in-car-perspective">
+                  <img src="carro-recebimento.webp" width="768" height="370" loading="lazy" decoding="async" alt="Perspectiva 3/4 do carro prata">
+                  <span class="mark" style="--marker-x:48%;--marker-y:53%" aria-hidden="true">1</span>
+                  <span class="mark" style="--marker-x:70.5%;--marker-y:48%" aria-hidden="true">2</span>
+                </div>
+              </div>
+              <div class="in-scene-rows" aria-label="Avarias ilustradas neste ângulo">
+                <div class="in-scene-row"><strong><span class="in-damage-index">1</span>Porta dianteira</strong><em>Risco · com foto</em></div>
+                <div class="in-scene-row"><strong><span class="in-damage-index">2</span>Para-lama dianteiro</strong><em>Amassado · com foto</em></div>
+              </div>
+            </div>
+            <div id="inspect-car-frente" data-car-view="frente" data-view-label="Vista frontal" data-view-count="1" hidden>
+              <div class="in-car">
+                <div class="in-car-art">
+                  <img src="carro-frente.webp" width="544" height="298" loading="eager" decoding="async" alt="Vista frontal do carro prata">
+                  <span class="mark" style="--marker-x:68%;--marker-y:66%" aria-hidden="true">3</span>
+                </div>
+              </div>
+              <div class="in-scene-rows" aria-label="Avarias ilustradas neste ângulo">
+                <div class="in-scene-row"><strong><span class="in-damage-index">3</span>Para-choque dianteiro</strong><em>Risco · com foto</em></div>
+              </div>
+            </div>
+            <div id="inspect-car-traseira" data-car-view="traseira" data-view-label="Vista traseira" data-view-count="1" hidden>
+              <div class="in-car">
+                <div class="in-car-art">
+                  <img src="carro-traseira.webp" width="544" height="298" loading="eager" decoding="async" alt="Vista traseira do carro prata">
+                  <span class="mark" style="--marker-x:33%;--marker-y:59%" aria-hidden="true">4</span>
+                </div>
+              </div>
+              <div class="in-scene-rows" aria-label="Avarias ilustradas neste ângulo">
+                <div class="in-scene-row"><strong><span class="in-damage-index">4</span>Para-choque traseiro</strong><em>Risco · com foto</em></div>
+              </div>
+            </div>
+            <div id="inspect-car-esquerda" data-car-view="esquerda" data-view-label="Lateral esquerda" data-view-count="2" hidden>
+              <div class="in-car">
+                <div class="in-car-art">
+                  <img src="carro-esquerda.webp" width="544" height="298" loading="eager" decoding="async" alt="Lateral esquerda do carro prata">
+                  <span class="mark" style="--marker-x:52%;--marker-y:61%" aria-hidden="true">1</span>
+                  <span class="mark" style="--marker-x:68.5%;--marker-y:56%" aria-hidden="true">2</span>
+                </div>
+              </div>
+              <div class="in-scene-rows" aria-label="Avarias ilustradas neste ângulo">
+                <div class="in-scene-row"><strong><span class="in-damage-index">1</span>Porta dianteira</strong><em>Risco · com foto</em></div>
+                <div class="in-scene-row"><strong><span class="in-damage-index">2</span>Para-lama dianteiro</strong><em>Amassado · com foto</em></div>
+              </div>
+            </div>
+            <div id="inspect-car-direita" data-car-view="direita" data-view-label="Lateral direita" data-view-count="0" hidden>
+              <div class="in-car">
+                <div class="in-car-art">
+                  <img src="carro-direita.webp" width="544" height="298" loading="eager" decoding="async" alt="Lateral direita do carro prata">
+
+                </div>
+              </div>
+              <p class="in-car-empty">Sem avarias ilustradas nesta vista.</p>
+            </div>
+          </div>
+          <div class="in-scene-row in-fuel"><strong>Combustível</strong><em>½ tanque</em></div>
         </div>
       </article>
       <article class="in-tour-panel" id="inspect-orcar">
