@@ -130,8 +130,8 @@
       <div class="hero-copy">
         <p class="eyebrow">NEXUM Fleet · Gestão de transporte</p>
         <h1>Crie rotas do zero. Melhore as que já existem.</h1>
-        <p>Planeje o transporte de equipes a partir da demanda real. Compare lotação, tempo e distância para decidir quais rotas colocar em operação.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Solicitar demonstração</a><a class="btn btn-secondary" href="#roteirizacao">Ver como o Fleet planeja rotas</a></div>
+        <p>Planeje o transporte de equipes usando os endereços ou os dados de embarque disponíveis. Compare lotação, duração e distância antes de colocar uma rota na rua.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Pedir uma demonstração do Fleet</a><a class="btn btn-secondary" href="#roteirizacao">Ver como o Fleet planeja rotas</a></div>
       </div>
       <figure class="fleet-map hero-art">
         <svg viewBox="0 0 560 353" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +164,7 @@
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Roteirização e otimização</p>
-        <h2 id="titulo-roteirizacao">Crie uma operação do zero ou melhore as rotas que já rodam.</h2>
+        <h2 id="titulo-roteirizacao">Qual rota atende seus passageiros sem ultrapassar os limites da operação?</h2>
         <p>Uma rota mais curta nem sempre é a melhor: pode lotar um veículo ou alongar a viagem de quem embarca primeiro. O Fleet ajuda a comparar cenários antes de mudar a operação.</p>
       </header>
       <div class="grid-2">
@@ -173,9 +173,9 @@
           <h3>Roteirize do zero</h3>
           <p class="muted">Vai atender uma unidade ou abrir um turno? Comece pelos endereços cadastrados ou desenhe no mapa a região que precisa de transporte.</p>
           <ul>
-            <li>Informe o destino, a capacidade e os limites de tempo e distância.</li>
+            <li>Informe o destino, a capacidade do veículo e os limites de tempo e distância.</li>
             <li>Compare propostas de atendimento e veja quais rotas ficam fora dos limites.</li>
-            <li>Aprove a proposta para criar rotas em rascunho. Revise as paradas e ative quando estiver pronto, sem mover passageiros automaticamente.</li>
+            <li>Aprove a proposta para criar rotas em rascunho. Revise as paradas e ative as rotas quando estiverem prontas. Os passageiros não são transferidos automaticamente nessa etapa.</li>
           </ul>
         </article>
         <article class="card fleet-module fleet-route-card">
@@ -183,8 +183,8 @@
           <h3>Otimize o que já está rodando</h3>
           <p class="muted">Uma linha lota e a vizinha costuma sair com lugares livres? Compare os cadastros com os registros de embarque e simule a redistribuição de paradas.</p>
           <ul>
-            <li>Veja onde uma parada pode encaixar e como isso muda a lotação e a duração de cada rota.</li>
-            <li>Compare o cenário atual e a proposta no mapa, com as novas distâncias e os limites que cada rota precisa respeitar.</li>
+            <li>Veja em qual rota uma parada pode entrar e o efeito sobre a lotação e a duração da viagem.</li>
+            <li>Compare no mapa o cenário atual e o proposto. Confira as novas distâncias e quais rotas respeitam os limites.</li>
             <li>Aplique o ajuste só depois da aprovação da equipe.</li>
           </ul>
         </article>
@@ -192,7 +192,7 @@
       <div class="fleet-comparison">
         <span class="fleet-scenario-label">Comparação ilustrativa · dados fictícios</span>
         <h3>Uma parada muda de rota. O que mais muda?</h3>
-        <p>O planejador testa passar uma parada da linha mais cheia para uma vizinha, sem eliminar o ponto de embarque.</p>
+        <p>O planejador simula transferir uma parada da linha mais cheia para uma rota vizinha, mantendo o ponto de embarque.</p>
         <table class="fleet-compare-table" aria-label="Comparação ilustrativa entre as rotas atuais e o cenário simulado">
           <thead><tr><th scope="col">Indicador</th><th scope="col">Atual</th><th scope="col">Simulação</th></tr></thead>
           <tbody>
@@ -201,7 +201,7 @@
             <tr><th scope="row">Pico na linha mais cheia</th><td>41 / 40 lugares</td><td><strong>38 / 40 lugares</strong></td></tr>
           </tbody>
         </table>
-        <p><strong>O que a equipe decide:</strong> a proposta reduz a distância e tira a pressão da linha mais cheia, mas aumenta o tempo da rota mais longa. Vale conferir se os 55 minutos cabem no horário e no limite de viagem antes de aprovar. Os valores não são promessa de economia.</p>
+        <p><strong>O que a equipe decide:</strong> a proposta reduz a distância e reduz a lotação na linha mais cheia, mas aumenta o tempo da rota mais longa. Vale conferir se os 55 minutos cabem no horário e no limite de viagem antes de aprovar. Os valores não são promessa de economia.</p>
       </div>
       <div class="fleet-cta"><a class="btn btn-primary" href="../?assunto=fleet#contato">Conversar sobre minhas rotas</a><a class="btn btn-secondary" href="#fluxo">Ver como o plano vira operação</a></div>
     </div>
@@ -224,7 +224,7 @@
         <div class="fleet-readout">
           <article id="fleet-f1" class="card fleet-phase">
             <p class="eyebrow">01 · Programação</p>
-            <h3>O cadastro diz 32. O embarque mostrou 41.</h3>
+            <h3>O cadastro previa 32. O histórico mostrou 41.</h3>
             <p>Para planejar o turno das 6h, a lista previa 32 passageiros. O histórico da rota mostrou 41 pessoas a bordo no trecho mais cheio. Com um veículo de 40 lugares, olhar só o cadastro esconderia um problema de capacidade.</p>
             <p>O programador pode comparar o cadastro com os embarques importados, por ponto e turno. Na falta de registros importados, o cadastro serve de referência.</p>
             <p class="fleet-decision"><strong>Decisão do gestor</strong> Simular um veículo maior ou redistribuir os embarques entre rotas. Conferir capacidade, pontos e horários antes de aprovar a mudança.</p>
@@ -240,13 +240,13 @@
             <p class="eyebrow">03 · Monitoramento</p>
             <h3>Posição antiga não é posição ao vivo.</h3>
             <p>Às 6h25, a última posição recebida do veículo é das 6h18. Antes de concluir que houve atraso ou parada, a central confere a hora da posição e a fonte do dado.</p>
-            <p>Quando o sinal volta, os registros pendentes podem sincronizar. A equipe usa o histórico de posições, paradas e ocorrências para entender o que aconteceu.</p>
+            <p>Quando o sinal volta, o app pode enviar os registros pendentes. A equipe usa o histórico de posições, paradas e ocorrências para entender o que aconteceu.</p>
             <p class="fleet-decision"><strong>Decisão da central</strong> Diferenciar uma perda de sinal de uma ocorrência na rota e tratar o alerta com o contexto da viagem.</p>
           </article>
           <article id="fleet-f4" class="card fleet-phase">
             <p class="eyebrow">04 · Medição contratual</p>
-            <h3>A rota previa 38 km. O hodômetro registrou 46.</h3>
-            <p>A grade compara os quilômetros previstos e registrados por rota, dia e sentido. Com uma tolerância de 5 km no exemplo, os 8 km de diferença ficam pendentes para análise.</p>
+            <h3>A rota previa 38 km. O hodômetro registrou 46 km.</h3>
+            <p>A grade compara os quilômetros previstos e registrados por rota, dia e sentido. Neste exemplo, a diferença de 8 km supera a tolerância de 5 km e precisa de análise.</p>
             <p>Quilometragem, viagens extras e despesas têm conferências próprias antes do fechamento do boletim.</p>
             <p class="fleet-decision"><strong>Decisão de quem confere o contrato</strong> Verificar o registro da viagem e o motivo da diferença antes de aprovar. Um km estimado não é prova de distância rodada.</p>
           </article>
@@ -283,7 +283,7 @@
 
   <section class="section" id="modulos">
     <div class="wrap">
-      <header class="section-head"><p class="eyebrow">Módulos</p><h2>O que apoia o planejamento no dia a dia.</h2><p class="muted">O módulo de passageiros usa os registros de veículos, motoristas e posições da base de frota e telemetria.</p></header>
+      <header class="section-head"><p class="eyebrow">Módulos</p><h2>O que apoia o planejamento no dia a dia.</h2><p class="muted">O módulo de passageiros usa os registros de veículos, motoristas e posições cadastrados ou recebidos no módulo de frota e telemetria.</p></header>
       <div class="grid-2">
         <article class="card fleet-module"><span class="fleet-tag">Base da plataforma</span><h3>Frota e Telemetria</h3><p>Para operações que precisam acompanhar veículos, registrar viagens e tratar ocorrências da frota.</p><ul class="fleet-points"><li>Controle de veículos, motoristas e rastreadores.</li><li>Última posição, histórico de trajeto, períodos de parada e alertas.</li><li>Checklist diário, parte diária de viagem e acompanhamento de não conformidades.</li></ul></article>
         <article class="card fleet-module"><span class="fleet-tag">Módulo complementar</span><h3>Gestão de Passageiros</h3><p>Para o transporte coletivo contratado, como o deslocamento de equipes entre bases e turnos.</p><ul class="fleet-points"><li>Mapas de rotas, horários, pontos, passageiros e solicitações de mudança.</li><li>Acompanhamento dos prazos do contrato e registros de embarque identificado.</li><li>Consulta pelo passageiro e medição para transportadora e contratante.</li></ul></article>
@@ -312,7 +312,7 @@
       <div>
         <p class="eyebrow">Perguntas de operação</p><h2>Antes da primeira viagem.</h2>
         <details class="fleet-disclosure"><summary>O que acontece quando o veículo perde o sinal?</summary><p>Com os dados da rota carregados antes da saída, o bordo Android guarda os registros compatíveis para sincronizar depois. Sem conexão, a central mostra a última posição recebida, não a posição ao vivo.</p></details>
-        <details class="fleet-disclosure"><summary>Preciso substituir todos os rastreadores?</summary><p>Não presuma troca antes de avaliar a frota. O Fleet documenta suporte ao protocolo ASCII RST e integração Multiportal; confirme o modelo, a fonte de posição e a cobertura do cenário com a NEXUM na demonstração.</p></details>
+        <details class="fleet-disclosure"><summary>Preciso substituir todos os rastreadores?</summary><p>Não necessariamente. O Fleet tem suporte ao protocolo ASCII RST e integração com a Multiportal. Na demonstração, confirme com a Nexum se o modelo do rastreador, a fonte de posição e a cobertura atendem à sua operação.</p></details>
         <details class="fleet-disclosure"><summary>O contratante pode conferir o que a transportadora executou?</summary><p>Sim. As visões e permissões permitem ao contratante acompanhar e conferir os registros do seu próprio contrato, enquanto a transportadora opera as rotas sob sua gestão.</p></details>
       </div>
     </div>
@@ -325,7 +325,7 @@
         <figure class="fleet-capture"><a href="dashboard-demo.webp" aria-label="Ampliar captura do painel operacional"><img src="dashboard-demo.webp" loading="lazy" decoding="async" width="1200" height="999" alt="Painel operacional do Fleet com pendências, viagens, ocupação e quilômetros rodados."></a><figcaption><strong>Painel operacional</strong>Pendências do dia e indicadores para acompanhar execução e ocupação.</figcaption></figure>
         <figure class="fleet-capture"><a href="../site/prints/mapa-rotas.webp" aria-label="Ampliar captura do mapa de rotas"><img src="../site/prints/mapa-rotas.webp" loading="lazy" decoding="async" width="1910" height="806" alt="Mapa de demonstração do Fleet com rotas coloridas e pontos de embarque numerados."></a><figcaption><strong>Mapa de rotas</strong>Traçados e pontos de embarque da base, comparados no mesmo mapa.</figcaption></figure>
       </div>
-      <div class="fleet-cta"><a class="btn btn-primary" href="../?assunto=fleet#contato">Conversar sobre a minha operação</a><a class="btn btn-secondary" href="../inspect/">Conhecer o NEXUM Inspect</a></div>
+      <div class="fleet-cta"><a class="btn btn-primary" href="../?assunto=fleet#contato">Quero avaliar as minhas rotas</a><a class="btn btn-secondary" href="../inspect/">Conhecer o NEXUM Inspect</a></div>
     </div>
   </section>
 </main>
