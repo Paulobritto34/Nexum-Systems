@@ -1,6 +1,11 @@
 (() => {
-  const oldFleetSections = new Set(['#dores', '#fleet', '#ocupacao', '#tour', '#otimizacao', '#fluxo']);
+  const oldFleetSections = new Set(['#fleet', '#ocupacao', '#tour', '#otimizacao', '#fluxo']);
+  const oldInspectSections = new Map([['#dores', 'inspect/#fluxo'], ['#recebimento', 'inspect/#inspect-receber'], ['#recursos', 'inspect/#telas']]);
   function redirectOldLink() {
+    if (oldInspectSections.has(location.hash)) {
+      location.replace(new URL(oldInspectSections.get(location.hash), location.href));
+      return true;
+    }
     if (oldFleetSections.has(location.hash)) {
       location.replace(new URL('fleet/' + (location.hash === '#fleet' ? '' : '#fluxo'), location.href));
       return true;
