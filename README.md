@@ -19,9 +19,9 @@ Ao renovar os prints, capture a interface atual em ambiente de demonstração, s
 
 ## Como apresentar o Fleet
 
-O Fleet é um sistema de gestão de transporte coletivo. O roteirizador integrado cria rotas do zero e simula otimizações nas rotas existentes, com revisão humana antes de aplicar mudanças. Frota, passageiros e embarques conectam o planejamento à operação; a medição fecha o fluxo.
+O Fleet é um sistema de gestão de transporte coletivo. O roteirizador integrado cria rotas do zero e simula otimizações nas rotas existentes, com revisão humana antes de aplicar mudanças. Frota, passageiros e embarques conectam o planejamento à operação; a medição fecha o fluxo. Use Diário de Bordo como nome do módulo Android do motorista.
 
-O produto já recebe dados de localização por fontes compatíveis, como o GPS do aparelho de bordo, rastreadores e integrações de telemetria. Confirme a compatibilidade e a cobertura antes de prometer uma instalação. Não anuncie rastreamento avulso como oferta pronta. A fonte técnica é o README do repositório do Fleet e os documentos de arquitetura e regras de negócio, em `docs/`.
+O produto já recebe dados de localização por fontes compatíveis, como o GPS do celular ou tablet do veículo, rastreadores e integrações de telemetria. Confirme a compatibilidade e a cobertura antes de prometer uma instalação. Não anuncie rastreamento avulso como oferta pronta. A fonte técnica é o README do repositório do Fleet e os documentos de arquitetura e regras de negócio, em `docs/`.
 
 ## Publicação
 
