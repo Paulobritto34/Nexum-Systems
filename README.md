@@ -15,6 +15,8 @@ Sirva a raiz do repositório com um servidor HTTP local (por exemplo, `python -m
 
 Ao mudar uma promessa, atualize a página do produto e o resumo da home se ele também for afetado. Mostre apenas telas que possam ser publicadas, com dados fictícios ou removidos. Identifique ilustrações como demonstração. Para o Inspect, mantenha a distinção entre o PWA pelo navegador e um APK; entre o código de acesso por e-mail e uma conta do cliente; e entre comprovante sem valor fiscal e nota fiscal.
 
+Ao renovar os prints, capture a interface atual em ambiente de demonstração, sem usar contas ou dados reais. Confira a assinatura N-nexo no menu e no cabeçalho móvel. Use WebP, declare as dimensões reais no HTML e troque o parâmetro de versão da imagem para não exibir a anterior em cache. Preserve a atribuição do mapa.
+
 ## Como apresentar o Fleet
 
 O Fleet é um sistema de gestão de transporte coletivo. O roteirizador integrado cria rotas do zero e simula otimizações nas rotas existentes, com revisão humana antes de aplicar mudanças. Frota, passageiros e embarques conectam o planejamento à operação; a medição fecha o fluxo.
