@@ -77,7 +77,12 @@
 .in-scene{color:#fff;background:radial-gradient(ellipse at top right,#214f62,transparent 65%),#16354d;min-height:230px;border-radius:15px;padding:16px;display:grid;align-content:center;gap:11px;overflow:hidden}
 .in-scene-title{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#d3eeef;font-size:.77rem;font-weight:800;letter-spacing:.015em}
 .in-scene-title small{color:#bde1e3;font-size:.69rem;font-weight:700}
-.in-car{width:100%;max-width:370px;height:auto;margin:2px auto 6px;aspect-ratio:420 / 213}
+.in-car{position:relative;width:100%;max-width:530px;margin:10px auto 12px;border-radius:12px;overflow:hidden;background:#112e47;isolation:isolate}
+.in-car img{display:block;width:100%;height:auto}
+.in-car .mark{position:absolute;display:grid;place-items:center;width:clamp(19px,4.8vw,24px);aspect-ratio:1;border:1.5px solid #d4fff5;border-radius:50%;background:#0b4f5d;color:#fff;font:800 .72rem/1 Inter,sans-serif;box-shadow:0 0 0 3px #8fe9d8a8,0 2px 6px #0a1a2b4d}
+.in-car .mark-door{left:48%;top:53%}
+.in-car .mark-fender{left:70.5%;top:48%}
+.in-scene-row .in-damage-index{display:inline-grid;place-items:center;width:1.15rem;aspect-ratio:1;margin-inline-end:.35rem;border-radius:50%;background:#0b4f5d;color:#fff;font-size:.67rem;vertical-align:middle}
 .in-tour-panel.in-animate .mark{animation:in-marker .6s ease-out both;transform-origin:center;transform-box:fill-box}
 .in-tour-panel.in-animate .mark:last-child{animation-delay:.1s}
 @keyframes in-marker{from{transform:scale(.45);opacity:.5}to{transform:scale(1);opacity:1}}
@@ -207,55 +212,13 @@
       <article class="in-tour-panel" id="inspect-receber">
         <div><span class="label">01 · Recebimento</span><h3>Registre como o veículo chegou</h3><p>No checklist de entrada, registre avarias, fotografe o veículo de vários ângulos e anote a quilometragem, o nível de combustível, as luzes e os objetos deixados no carro. Esses registros ficam vinculados à OS.</p><ul class="in-details"><li>Marque o ponto da avaria no desenho e anexe a foto.</li><li>Registre acessórios e itens recebidos com o veículo.</li><li>Se necessário, peça ao cliente que confirme a ciência do registro de entrada.</li></ul></div>
         <div class="in-scene" aria-hidden="true">
-          <div class="in-scene-title"><span>Entrada · mapa de avarias</span><small>Exemplo</small></div>
-          <svg id="inspect-car-map" class="in-car" viewBox="0 0 420 213" focusable="false" aria-hidden="true">
-            <defs>
-              <linearGradient id="inspect-car-metal" x1="0%" y1="0%" x2="25%" y2="100%"><stop stop-color="#b6e9eb"/><stop offset=".42" stop-color="#65b2c0"/><stop offset=".64" stop-color="#398292"/><stop offset="1" stop-color="#20576d"/></linearGradient>
-              <linearGradient id="inspect-car-top" x1="14%" y1="15%" x2="85%" y2="88%"><stop stop-color="#c8f1ef"/><stop offset=".52" stop-color="#8ccdd0"/><stop offset="1" stop-color="#3e8c9d"/></linearGradient>
-              <linearGradient id="inspect-car-nose" x1="12%" y1="0%" x2="72%" y2="92%"><stop stop-color="#81c2c9"/><stop offset=".54" stop-color="#31778a"/><stop offset="1" stop-color="#1c4b60"/></linearGradient>
-              <linearGradient id="inspect-car-glass" x1="14%" y1="0%" x2="80%" y2="100%"><stop stop-color="#538da6"/><stop offset=".44" stop-color="#294f69"/><stop offset="1" stop-color="#102940"/></linearGradient>
-              <radialGradient id="inspect-car-shadow"><stop stop-color="#071827" stop-opacity=".78"/><stop offset="1" stop-color="#071827" stop-opacity="0"/></radialGradient>
-              <radialGradient id="inspect-car-alloy"><stop stop-color="#15374b"/><stop offset=".65" stop-color="#467383"/><stop offset="1" stop-color="#adcad2"/></radialGradient>
-              <pattern id="inspect-car-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#a1d8de" stroke-opacity=".12"/></pattern>
-            </defs>
-            <rect x="17" y="20" width="386" height="174" rx="21" fill="url(#inspect-car-grid)"/>
-            <ellipse cx="214" cy="179" rx="194" ry="28" fill="url(#inspect-car-shadow)"/>
-            <path d="M65 181h282" fill="none" stroke="#8ecad2" stroke-opacity=".3" stroke-dasharray="3 6"/>
-            <g fill="#0a1a2a">
-              <ellipse cx="352" cy="147" rx="21" ry="26" transform="rotate(-14 352 147)"/>
-              <ellipse cx="90" cy="155" rx="26" ry="30" transform="rotate(-12 90 155)"/>
-              <ellipse cx="289" cy="157" rx="27" ry="31" transform="rotate(-12 289 157)"/>
-            </g>
-            <path d="M52 99 87 84 114 58Q130 43 153 36l57-11q32-5 55 16l35 31 56 12q22 6 31 27l3 29q1 14-14 22l-53 14-4-19q-5-27-28-29-24-1-33 30l-1 11-138-3q-2-29-24-33-25-5-36 26l-18-5q-11-4-11-16l3-20q1-13 19-19Z" fill="url(#inspect-car-metal)" stroke="#9bd1d5" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="m52 99 35-15 27-26q16-15 39-22l57-11q32-5 55 16l35 31-37 15-60-37q-15-9-37-5l-42 9-33 36-40 16Z" fill="url(#inspect-car-top)" stroke="#b4e0e2" stroke-width="1.3"/>
-            <path d="m124 58 46-9q19-3 34 6l44 28-145 15 20-33Z" fill="url(#inspect-car-glass)" stroke="#c4e7e8" stroke-opacity=".82" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="m177 48-8 43m-36-34-18 39" fill="none" stroke="#234c61" stroke-width="4"/>
-            <path d="M265 43l35 29-37 15-49-31q-9-7-24-10l33-9q22-5 42 6Z" fill="url(#inspect-car-glass)" stroke="#acd9dc" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="m223 39 42 37 11-4-34-34q-11-2-19 1Z" fill="#cff4f2" opacity=".17"/>
-            <path d="m263 87 37-15 56 12q22 6 31 27l-66 18-63-28Z" fill="url(#inspect-car-top)" stroke="#8fc9ce" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="m321 129 66-18 3 29q1 14-14 22l-53 14-4-19q-3-18-13-24Z" fill="url(#inspect-car-nose)" stroke="#76abbb" stroke-width="1.3"/>
-            <path d="m337 143 41-12 1 11q1 6-5 8l-37 11q-5 1-5-4l-1-9q0-3 6-5Z" fill="#142b45" stroke="#79a8b5"/>
-            <path d="m339 149 34-10m-34 15 34-10" fill="none" stroke="#7499a8" stroke-width="1.25" stroke-linecap="round"/>
-            <path d="m312 119 20 6 20-6-5 10-20 6-9-7Zm49-15 23 3 3 5-24 5Z" fill="#e9fcf9" stroke="#bfdde1" stroke-width="1.1" stroke-linejoin="round"/>
-            <path d="M36 113l18-5-3 10-17 7Z" fill="#dc8b7a" stroke="#ffd1c8" stroke-width="1.1"/>
-            <path d="m107 101 142-17m-184 34 175-20m-118 59 128 2m-78-63-4 22-1 40m-62-56 6 25m133-43 8 18-1 40" fill="none" stroke="#234f63" stroke-opacity=".76" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="m122 115 18-2m46-6 19-2" fill="none" stroke="#c0e9e8" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="m246 88 12-4q7-1 10 4v5l-12 4-11-2Z" fill="url(#inspect-car-nose)" stroke="#9cced1" stroke-width="1.3"/>
-            <path d="M63 148q7-22 27-21 19 1 27 20m145 1q7-23 27-23 22 0 30 25" fill="none" stroke="#b3dfe0" stroke-opacity=".8" stroke-width="2"/>
-            <g transform="translate(90 155) rotate(-12)">
-              <ellipse rx="18" ry="22" fill="url(#inspect-car-alloy)" stroke="#45697a" stroke-width="1.6"/>
-              <path d="M-1-16 0-3l13-4M0-3l8 16M0-3l-8 15M0-3l-13-5" fill="none" stroke="#a9cad2" stroke-width="2.4" stroke-linecap="round"/>
-              <circle r="4.5" fill="#c3d9df" stroke="#133444"/>
-            </g>
-            <g transform="translate(289 157) rotate(-12)">
-              <ellipse rx="19" ry="23" fill="url(#inspect-car-alloy)" stroke="#45697a" stroke-width="1.6"/>
-              <path d="M-1-17 0-3l14-5M0-3l9 17M0-3l-9 16M0-3l-14-5" fill="none" stroke="#a9cad2" stroke-width="2.5" stroke-linecap="round"/>
-              <circle r="5" fill="#c3d9df" stroke="#133444"/>
-            </g>
-            <g class="mark"><circle cx="217" cy="126" r="13" fill="#a9e5dc" fill-opacity=".24"/><circle cx="217" cy="126" r="8" fill="#baf4e7" stroke="#0a3446" stroke-width="2.7"/></g>
-            <g class="mark"><circle cx="304" cy="106" r="13" fill="#a9e5dc" fill-opacity=".24"/><circle cx="304" cy="106" r="8" fill="#baf4e7" stroke="#0a3446" stroke-width="2.7"/></g>
-          </svg>
-          <div class="in-scene-rows"><div class="in-scene-row"><strong>Porta dianteira</strong><em>Risco · com foto</em></div><div class="in-scene-row"><strong>Combustível</strong><em>½ tanque</em></div></div>
+          <div class="in-scene-title"><span>Entrada · mapa de avarias</span><small>Ilustração</small></div>
+          <div id="inspect-car-map" class="in-car">
+            <img src="carro-recebimento.webp" width="768" height="370" loading="lazy" decoding="async" alt="">
+            <span class="mark mark-door">1</span>
+            <span class="mark mark-fender">2</span>
+          </div>
+          <div class="in-scene-rows"><div class="in-scene-row"><strong><span class="in-damage-index">1</span>Porta dianteira</strong><em>Risco · com foto</em></div><div class="in-scene-row"><strong><span class="in-damage-index">2</span>Para-lama dianteiro</strong><em>Amassado · com foto</em></div><div class="in-scene-row"><strong>Combustível</strong><em>½ tanque</em></div></div>
         </div>
       </article>
       <article class="in-tour-panel" id="inspect-orcar">
