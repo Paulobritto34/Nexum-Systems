@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUM Inspect | Gestão de manutenção para oficinas e frotas</title>
+<meta name="description" content="Acompanhe o recebimento, o orçamento, a execução e a entrega do veículo com fotos, checklists e histórico por ordem de serviço. Conheça o NEXUM Inspect.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEXUM Inspect | Cada serviço tem registro">
+<meta property="og:description" content="Do checklist de entrada à entrega: oficina, cliente e contratante acompanham o serviço no mesmo registro.">
+<meta name="theme-color" content="#142B45">
+<link rel="icon" type="image/svg+xml" href="../site/nexum-icone.svg">
+<link rel="stylesheet" href="../site/nexum-web.css">
+<style>
+.inspect-page{--in-navy:#142b45;--in-darker:#0d2137;--in-teal:#006f64;--in-mint:#85dec9;--in-soft:#f1f6f7;--in-line:#d6e4e7;--in-text:#29445b;overflow-wrap:anywhere}
+.inspect-page :is(h1,h2,h3,p,figure){margin-block-start:0}
+.inspect-page [hidden]{display:none!important}
+.inspect-page [id]{scroll-margin-top:95px}
+.inspect-page svg{display:block}
+.inspect-page .product-nav .brand img{display:block;width:154px;height:auto}
+.inspect-page .hero{background:radial-gradient(ellipse at 86% 25%,#164b56 0%,transparent 53%),linear-gradient(125deg,#10253d,#142b45 60%,#102c44);color:#fff;padding-block:clamp(56px,7vw,104px);overflow:hidden}
+.inspect-page .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
+.inspect-page .hero .eyebrow{color:#91e2d1}
+.inspect-page .hero h1{font-size:clamp(2.65rem,5.6vw,5rem);line-height:1.04;letter-spacing:-.064em;margin-block:17px 23px;max-width:12ch}
+.inspect-page .hero h1 span{color:#92e3d0}
+.inspect-page .hero-copy>p{color:#d7e6f2;font-size:clamp(1.01rem,1.7vw,1.20rem);line-height:1.65;max-width:55ch}
+.inspect-page .in-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.inspect-page .hero .btn-primary,.inspect-page .in-cta .btn-primary{background:#85dec9;color:#102e3c;border-color:#85dec9}
+.inspect-page .hero .btn-secondary{color:#e4f4f3;border:1px solid #8aa8b6;background:transparent}
+.inspect-page .hero .btn:hover,.inspect-page .in-cta .btn:hover{filter:brightness(1.1)}
+.inspect-page .hero .btn:focus-visible,.inspect-page .in-cta .btn:focus-visible{outline:3px solid white;outline-offset:4px}
+.inspect-page .in-context{font-size:.81rem!important;color:#d1e1ed!important;margin:22px 0 0}
+.in-context span+span::before{content:"·";color:#8de6cf;margin:0 .5em}
+.in-hero-board{position:relative;isolation:isolate;padding:clamp(17px,2.5vw,28px);background:#eff8f9;border:1px solid #a2cbcb;border-radius:25px;color:var(--in-navy);box-shadow:0 25px 55px #06142466;min-width:0;margin:0}
+.in-hero-board::before{content:"";position:absolute;inset:-15px;z-index:-1;border-radius:34px;border:1px solid #b4ffee28;pointer-events:none}
+.in-board-bar,.in-board-title,.in-board-rows li,.in-demo-frame>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.in-board-bar{border-bottom:1px solid #c9dce0;padding-bottom:12px;color:#3f6173;font-size:.76rem;font-weight:750}
+.in-board-bar .in-brand-mini{display:flex;align-items:center;gap:7px}
+.in-brand-mini img{width:23px;height:23px}
+.in-pulse{display:inline-block;width:8px;height:8px;background:#16877b;border-radius:99px}
+.in-board-title{margin-top:18px;align-items:flex-start}
+.in-board-title span{color:#416779;font-size:.78rem}
+.in-board-title strong{display:block;font-family:Manrope,Inter,sans-serif;font-size:clamp(1.12rem,2vw,1.5rem);letter-spacing:-.035em}
+.in-board-chip,.in-tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:.73rem;line-height:1.3;font-weight:800;padding:6px 9px;color:#075749;background:#d8eee8;white-space:nowrap}
+.in-board-rows{padding:0;margin:16px 0 10px;list-style:none;display:grid;gap:7px}
+.in-board-rows li{min-width:0;padding:9px 10px;background:#fff;border:1px solid #d6e7e9;border-radius:10px}
+.in-board-rows li>span:first-child{display:flex;gap:9px;align-items:center;color:#223e53;font-size:.8rem;font-weight:750}
+.in-board-rows li b{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#e6f2f4;color:#176a64;font-size:.68rem;flex:none}
+.in-board-rows li small{font-size:.75rem;color:#4d6878;text-align:right}
+.in-hero-board figcaption{color:#4c6975;font-size:.73rem;margin-top:12px}
+.in-proof{background:#f5f9fa;border-bottom:1px solid var(--in-line);padding:22px 0}
+.in-proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.in-proof section{padding:0 15px;border-inline-start:1px solid #c9dce1}
+.in-proof section:first-child{padding-inline-start:0;border:0}
+.in-proof strong{display:block;color:#142b45;font-family:Manrope,Inter,sans-serif;font-weight:800}
+.in-proof p{margin:4px 0 0;font-size:.85rem;color:#3e5a6d;line-height:1.45}
+.inspect-page .section-head{margin-bottom:25px}
+.inspect-page .section-head p{max-width:66ch}
+.inspect-page h2{letter-spacing:-.04em}
+.in-tour-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.in-tour-tabs a{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:52px;padding:10px;color:#163a4e;background:#f0f7f7;border:1px solid #d0e2e4;border-radius:10px;text-decoration:none;font-weight:800;text-align:left;font-size:.88rem}
+.in-tour-tabs a span{font-size:.73rem;color:#37687a;flex:none}
+.in-tour-tabs a:hover{background:#e2f4f0}
+.in-tour-tabs a[aria-selected="true"]{background:#1a3b52;color:#fff;border-color:#1a3b52}
+.in-tour-tabs a[aria-selected="true"] span{color:#afeee0}
+.in-tour :is(a,button):focus-visible,.in-faq summary:focus-visible,.in-demo-frame a:focus-visible{outline:3px solid #04786c;outline-offset:3px}
+.in-tour-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,4vw,50px);padding:clamp(20px,4.2vw,48px);margin:0 0 12px;border:1px solid #d3e4e6;border-radius:19px;background:#f7fafb;align-items:center;min-height:320px}
+.in-tour-panel:focus-visible{outline:3px solid #04786c;outline-offset:3px}
+.in-tour-panel.in-animate{animation:in-tour-arrive .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes in-tour-arrive{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.in-tour-panel .label{color:#006457;font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;font-weight:850}
+.in-tour-panel h3{font-size:clamp(1.5rem,3.1vw,2.25rem);line-height:1.12;margin:7px 0 11px;letter-spacing:-.04em;color:var(--in-navy)}
+.in-tour-panel p{line-height:1.62;color:#2d4c60;margin-bottom:12px}
+.in-details{list-style:none;padding:0;margin:15px 0 0;color:#2e4c60;font-size:.89rem}
+.in-details li{position:relative;padding-inline-start:19px;margin:7px 0;line-height:1.45}
+.in-details li::before{content:"";position:absolute;inset:.37em auto auto 0;width:9px;height:5px;transform:rotate(-45deg);border:solid #097669;border-width:0 0 2px 2px}
+.in-scene{color:#fff;background:radial-gradient(ellipse at top right,#214f62,transparent 65%),#16354d;min-height:230px;border-radius:15px;padding:16px;display:grid;align-content:center;gap:11px;overflow:hidden}
+.in-scene-title{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#d3eeef;font-size:.77rem;font-weight:800;letter-spacing:.015em}
+.in-scene-title small{color:#bde1e3;font-size:.69rem;font-weight:700}
+.in-car{width:100%;max-width:250px;height:104px;margin:0 auto;stroke:#9cc6d5;stroke-width:2;fill:#204b62}
+.in-car .mark{fill:#a5efd9;stroke:#1d5d63}
+.in-tour-panel.in-animate .mark{animation:in-marker .6s ease-out both;transform-origin:center;transform-box:fill-box}
+.in-tour-panel.in-animate .mark:nth-of-type(2){animation-delay:.1s}
+@keyframes in-marker{from{transform:scale(.45);opacity:.5}to{transform:scale(1);opacity:1}}
+.in-scene-rows{display:grid;gap:6px}
+.in-scene-row,.in-compare>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:#eaf6f6;color:#163a4c;border:1px solid #bddae0;border-radius:8px;font-size:.79rem}
+.in-scene-row strong{font-weight:800}
+.in-scene-row em{font-style:normal;font-weight:750;color:#0d645b;font-size:.72rem;text-align:right}
+.in-scene p{color:#d5edf0;font-size:.78rem;margin:0}
+.in-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.in-compare>div{display:block;line-height:1.55}
+.in-compare strong{display:block;font-size:.87rem}
+.in-tour-controls{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.in-tour-controls button{cursor:pointer;font:inherit;font-size:.87rem;font-weight:800;background:#fff;color:#145b60;min-height:42px;padding:6px 12px;border:1px solid #bad7d9;border-radius:9px}
+.in-tour-controls button:disabled{color:#5a6f79;background:#f4f7f7;cursor:default}
+.in-step-count{margin:0;color:#4d6572;font-size:.79rem;text-align:center}
+.in-demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,19px)}
+.in-demo-frame{margin:0;min-width:0;border-radius:15px;border:1px solid #cddfe2;background:#fff;overflow:hidden;box-shadow:0 9px 24px #142b4510}
+.in-demo-frame>div{padding:8px 12px;color:#456170;background:#eaf2f4;border-bottom:1px solid #d5e3e6;font-size:.69rem;font-weight:800}
+.in-demo-frame>div span:first-child{display:flex;gap:4px}
+.in-demo-frame i{background:#719098;width:6px;height:6px;border-radius:50%;display:block}
+.in-demo-frame a{display:block;background:#eef5f5;padding:8px;text-decoration:none}
+.in-demo-frame img{display:block;width:100%;height:clamp(180px,21vw,245px);object-fit:contain;object-position:center;background:#eff5f6}
+.in-demo-frame figcaption{padding:12px 14px 15px;color:#365366;font-size:.85rem;line-height:1.5}
+.in-demo-frame figcaption strong{display:block;color:#142b45;font:800 .95rem Manrope,Inter,sans-serif;margin-bottom:3px}
+.in-cards>article{min-width:0;border:1px solid #d4e3e7;border-radius:15px;background:#fff;padding:22px}
+.in-cards h3{color:#17344b;font-size:1.17rem;margin:9px 0 8px}
+.in-cards p{color:#39576a;font-size:.93rem;margin:0;line-height:1.6}
+.in-cards .label{color:#007568;font-weight:800;font-size:.75rem}
+.in-offline{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.77fr);gap:clamp(15px,4vw,44px);align-items:start;padding:clamp(18px,4vw,38px);border:1px solid #c7dedf;background:#ecf7f4;border-radius:18px}
+.in-offline h2{margin-bottom:12px;color:#142b45}
+.in-offline p{line-height:1.6;color:#355466;margin-bottom:0}
+.in-offline aside{padding:16px;background:#fff;border:1px solid #ccdfdf;border-radius:12px}
+.in-offline aside strong{color:#13584e}
+.in-offline aside p{font-size:.87rem;margin-top:5px}
+.in-faq{max-width:810px}
+.in-faq details{padding:13px 0;border-bottom:1px solid #cbdde0}
+.in-faq summary{min-height:30px;cursor:pointer;color:#17354d;font-weight:800}
+.in-faq details p{color:#36576c;font-size:.93rem;margin:8px 0 0;line-height:1.6}
+.inspect-page .in-cta{background:#142b45;color:#fff;padding-block:clamp(31px,6vw,63px)}
+.in-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.in-cta h2{margin:8px 0;font-size:clamp(1.6rem,3.8vw,2.9rem);line-height:1.16}
+.in-cta p{color:#d2e8ec;max-width:62ch;line-height:1.6;margin:0}
+.in-cta .eyebrow{color:#92e3d0}
+.inspect-page .in-footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.inspect-page .in-footer-inner nav{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem}
+@media(max-width:780px){
+ .inspect-page .hero-grid,.in-tour-panel,.in-offline{grid-template-columns:1fr}
+ .inspect-page .hero h1{max-width:16ch}
+ .in-hero-board{max-width:540px}
+ .in-demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ .inspect-page .hero{padding-block:36px 42px}
+ .inspect-page .hero h1{font-size:clamp(2.36rem,10vw,3.15rem)}
+ .in-proof .wrap,.in-demo-grid{grid-template-columns:1fr}
+ .in-proof section{padding:0 0 9px;border:0;border-bottom:1px solid #cee0e4}
+ .in-proof section:first-child{border-bottom:1px solid #cee0e4}
+ .in-proof section:last-child{border:0;padding-bottom:0}
+ .in-tour-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .in-tour-tabs a{font-size:.73rem;gap:4px;padding:7px;min-height:42px}
+ .in-tour-tabs a span{font-size:.61rem}
+ .in-tour-panel{min-height:0}
+ .in-board-title{flex-wrap:wrap}
+ .in-demo-frame img{height:clamp(190px,57vw,300px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .inspect-page :is(.in-tour-panel,.in-tour-panel .mark){animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body class="inspect-page">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar product-nav">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="NEXUM CORE Systems, início"><img src="../site/logos/nexum-core-systems-claro.svg" width="154" height="40" alt="NEXUM CORE Systems"></a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="../">Início</a><a href="../inspect/" aria-current="page">Inspect</a><a href="../fleet/">Fleet</a><a href="../#projetos">Sob medida</a><a href="../#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="hero inspect-hero" aria-labelledby="titulo">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">NEXUM Inspect · Gestão de manutenção</span>
+        <h1 id="titulo">Da entrada à entrega, <span>cada serviço tem registro.</span></h1>
+        <p>A oficina registra como o veículo chegou, documenta o que precisa ser feito e entrega com histórico. Cliente e contratante acompanham o que lhes cabe na mesma ordem de serviço.</p>
+        <div class="in-actions"><a class="btn btn-primary" href="../?assunto=inspect#contato">Agendar uma demonstração</a><a class="btn btn-secondary" href="#fluxo">Explorar o fluxo</a></div>
+        <p class="in-context"><span>Oficinas</span><span>Frotas</span><span>Locadoras</span></p>
+      </div>
+      <div class="hero-art">
+        <figure class="in-hero-board" aria-label="Exemplo ilustrativo de ordem de serviço">
+          <div class="in-board-bar"><span class="in-brand-mini"><img src="../site/nexum-simbolo.svg" width="23" height="23" alt="">NEXUM Inspect</span><span><span class="in-pulse" aria-hidden="true"></span> Oficina</span></div>
+          <div class="in-board-title"><div><span>ORDEM DE SERVIÇO · 0048</span><strong>Revisão de suspensão</strong></div><div class="in-board-chip">Em execução</div></div>
+          <ol class="in-board-rows">
+            <li><span><b>01</b> Recebimento</span><small>Checklist registrado</small></li>
+            <li><span><b>02</b> Orçamento</span><small>Aprovado</small></li>
+            <li><span><b>03</b> Serviço</span><small>Em andamento</small></li>
+            <li><span><b>04</b> Entrega</span><small>Aguardando revisão</small></li>
+          </ol>
+          <figcaption>Exemplo ilustrativo, sem dados de clientes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <div class="in-proof" aria-label="O que o Inspect reúne">
+    <div class="wrap">
+      <section><strong>Como chegou</strong><p>Checklist de entrada, fotos, avarias e acessórios.</p></section>
+      <section><strong>O que foi aprovado</strong><p>Peças, mão de obra, motivo e evidências juntos.</p></section>
+      <section><strong>Como saiu</strong><p>Checklist de saída e histórico por veículo.</p></section>
+    </div>
+  </div>
+  <section id="fluxo" class="section in-tour" aria-labelledby="fluxo-titulo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Tour do produto</span>
+        <h2 id="fluxo-titulo">Siga uma OS do início ao fim</h2>
+        <p class="muted">Escolha uma etapa para ver o que fica registrado e quem toma a próxima decisão.</p>
+      </div>
+      <div class="in-tour-tabs" aria-label="Etapas da ordem de serviço">
+        <a href="#inspect-receber" id="inspect-tab-receber"><span>01</span> Receber</a>
+        <a href="#inspect-orcar" id="inspect-tab-orcar"><span>02</span> Orçar</a>
+        <a href="#inspect-executar" id="inspect-tab-executar"><span>03</span> Executar</a>
+        <a href="#inspect-entregar" id="inspect-tab-entregar"><span>04</span> Entregar</a>
+        <a href="#inspect-medir" id="inspect-tab-medir"><span>05</span> Medir</a>
+      </div>
+      <article class="in-tour-panel" id="inspect-receber">
+        <div><span class="label">01 · Recebimento</span><h3>Registre o carro como ele chegou</h3><p>O checklist de entrada documenta avarias, fotos por ângulo, quilometragem, nível de combustível, luzes e objetos deixados no veículo. Esses registros ficam vinculados à OS.</p><ul class="in-details"><li>Marque o ponto da avaria no desenho e anexe a foto.</li><li>Registre acessórios e itens recebidos com o veículo.</li><li>Se necessário, peça ciência do cliente no atendimento.</li></ul></div>
+        <div class="in-scene" aria-hidden="true">
+          <div class="in-scene-title"><span>Entrada · mapa de avarias</span><small>Exemplo</small></div>
+          <svg class="in-car" viewBox="0 0 240 104" focusable="false"><path d="M13 68 18 49l34-7 24-23q8-7 25-7h52q16 0 28 11l27 25 19 8q5 3 5 12v8h-22m-32 0H63m-33 0H11Z"/><path d="m71 43 15-16q5-5 14-5h50q9 0 18 8l14 13Z" fill="#3c6f83"/><path d="M122 22v21m-54 6h121m-46 8v12m-59-8h17m110 0h10" fill="none"/><circle cx="46" cy="76" r="15"/><circle cx="196" cy="76" r="15"/><circle class="mark" cx="73" cy="55" r="7"/><circle class="mark" cx="181" cy="61" r="7"/></svg>
+          <div class="in-scene-rows"><div class="in-scene-row"><strong>Porta dianteira</strong><em>Risco · com foto</em></div><div class="in-scene-row"><strong>Combustível</strong><em>½ tanque</em></div></div>
+        </div>
+      </article>
+      <article class="in-tour-panel" id="inspect-orcar">
+        <div><span class="label">02 · Orçamento e decisão</span><h3>Mostre o motivo de cada item</h3><p>Organize peças e mão de obra com quantidades, valores e evidências. A contratante acompanha e decide item a item. O cliente direto acessa o orçamento pelo link após confirmar o código enviado ao e-mail cadastrado.</p><ul class="in-details"><li>Orçamento com foto, justificativa e histórico de versões.</li><li>Acesso por código para ver valores, fotos e responder.</li><li>Decisão registrada junto à ordem de serviço.</li></ul></div>
+        <div class="in-scene" aria-hidden="true"><div class="in-scene-title"><span>Orçamento · versão 2</span><small>Exemplo</small></div><div class="in-scene-rows"><div class="in-scene-row"><strong>Amortecedor dianteiro</strong><em>Peça · 2 un.</em></div><div class="in-scene-row"><strong>Substituição e teste</strong><em>Mão de obra</em></div><div class="in-scene-row"><strong>Resposta do cliente</strong><em>Acesso confirmado</em></div></div><p>Itens, anexos e aprovação organizados na OS.</p></div>
+      </article>
+      <article class="in-tour-panel" id="inspect-executar">
+        <div><span class="label">03 · Execução da oficina</span><h3>Deixe claro o trabalho de cada pessoa</h3><p>A equipe consulta a OS, acompanha tarefas e registra evidências do serviço. Achou algo durante a execução? Anote o motivo e anexe a foto para a gestão avaliar, em vez de perder o contexto em conversas paralelas.</p><ul class="in-details"><li>Distribuição de tarefas e acompanhamento do andamento.</li><li>Registros com responsável, data e hora.</li><li>Checklist, tarefas e fotos compatíveis podem entrar na fila offline.</li></ul></div>
+        <div class="in-scene" aria-hidden="true"><div class="in-scene-title"><span>Tarefas · revisão de suspensão</span><small>Exemplo</small></div><div class="in-scene-rows"><div class="in-scene-row"><strong>Conferir folgas</strong><em>Concluído</em></div><div class="in-scene-row"><strong>Substituir amortecedores</strong><em>Em execução</em></div><div class="in-scene-row"><strong>Anexar foto do serviço</strong><em>Na fila de envio</em></div></div><p>Os registros pendentes são enviados quando a conexão volta.</p></div>
+      </article>
+      <article class="in-tour-panel" id="inspect-entregar">
+        <div><span class="label">04 · Conferência e entrega</span><h3>Compare entrada e saída</h3><p>Faça o checklist de saída e confira os registros de chegada antes da entrega. A oficina pode avisar que o carro está pronto e acompanhar a avaliação do atendimento na própria OS.</p><ul class="in-details"><li>Compare quilometragem e combustível registrados.</li><li>Consulte o histórico do veículo em visitas futuras.</li><li>Gere o PDF do checklist quando precisar compartilhar o registro.</li></ul></div>
+        <div class="in-scene" aria-hidden="true"><div class="in-scene-title"><span>Conferência · entrada e saída</span><small>Exemplo</small></div><div class="in-compare"><div><strong>Entrada</strong>84.210 km<br>½ tanque</div><div><strong>Saída</strong>84.216 km<br>½ tanque</div></div><div class="in-scene-row"><strong>Checklist de saída</strong><em>Concluído</em></div></div>
+      </article>
+      <article class="in-tour-panel" id="inspect-medir">
+        <div><span class="label">05 · Gestão e cobrança</span><h3>Enxergue onde o atendimento espera</h3><p>Use o histórico para separar tempo de aprovação, execução e entrega. A gestão pode acompanhar ordens abertas, custos e faturas conforme o módulo contratado, sem montar o registro da oficina do zero a cada mês.</p><ul class="in-details"><li>Indicadores de manutenção, custos e tempos por etapa.</li><li>Fatura mensal e acompanhamento de situação, quando habilitados.</li><li>Consulta ao histórico por veículo e ordem de serviço.</li></ul></div>
+        <div class="in-scene" aria-hidden="true"><div class="in-scene-title"><span>Gestão · fechamento do período</span><small>Exemplo</small></div><div class="in-scene-rows"><div class="in-scene-row"><strong>Aguardando aprovação</strong><em>Prazo por OS</em></div><div class="in-scene-row"><strong>Ordens concluídas</strong><em>Histórico do mês</em></div><div class="in-scene-row"><strong>Fechamento</strong><em>Faturas e situação</em></div></div><p>Relacione as etapas do serviço com os registros de gestão.</p></div>
+      </article>
+      <div class="in-tour-controls" hidden>
+        <button type="button" data-tour-prev>← Anterior</button>
+        <p class="in-step-count"><span data-tour-count>Etapa 1 de 5</span></p>
+        <button type="button" data-tour-next>Próxima →</button>
+      </div>
+    </div>
+  </section>
+  <section id="telas" class="section section-alt" aria-labelledby="telas-titulo">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Telas do Inspect</span><h2 id="telas-titulo">Veja como fica na prática</h2><p class="muted">Capturas do sistema com dados de demonstração. Selecione uma tela para ampliar em outra aba.</p></div>
+      <div class="in-demo-grid">
+        <figure class="in-demo-frame">
+          <div><span aria-hidden="true"><i></i><i></i><i></i></span><span>Ordem de serviço</span></div>
+          <a href="../site/prints/inspect-orcamento-os.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar orçamento da ordem de serviço, abre em outra aba"><img src="../site/prints/inspect-orcamento-os.webp" width="2160" height="1650" alt="Tela de demonstração de orçamento por item da ordem de serviço no Inspect" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Orçamento por item</strong>Veja como peças, serviços, fotos e decisão aparecem na mesma OS.</figcaption>
+        </figure>
+        <figure class="in-demo-frame">
+          <div><span aria-hidden="true"><i></i><i></i><i></i></span><span>Painel de gestão</span></div>
+          <a href="../site/prints/inspect-painel.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar painel de gestão do Inspect, abre em outra aba"><img src="../site/prints/inspect-painel.webp" width="2160" height="1650" alt="Tela demonstrativa do painel de gestão da manutenção no Inspect" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Painel de gestão</strong>Veja pendências e tempos por oficina sem abrir ordem por ordem.</figcaption>
+        </figure>
+        <figure class="in-demo-frame">
+          <div><span aria-hidden="true"><i></i><i></i><i></i></span><span>Equipe no celular</span></div>
+          <a href="../site/prints/inspect-mobile.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar tela de celular do Inspect, abre em outra aba"><img src="../site/prints/inspect-mobile.webp" width="780" height="1688" alt="Versão móvel de demonstração do Inspect com acesso às rotinas da equipe" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Visão no celular</strong>A equipe acompanha suas pendências e registra o trabalho no pátio.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="equipes-titulo">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Como cada perfil usa</span><h2 id="equipes-titulo">A mesma OS, com a visão de cada equipe</h2></div>
+      <div class="grid-3 in-cards">
+        <article class="card"><span class="label">01 · Oficina</span><h3>Receber sem perder detalhes</h3><p>Cadastre o veículo, registre as condições da entrada e organize orçamento e tarefas. Assim a equipe sabe o que fazer e a gestão sabe o que ficou pendente.</p></article>
+        <article class="card"><span class="label">02 · Contratante</span><h3>Aprovar com contexto</h3><p>Compare peças, serviços e evidências item a item. Consulte o histórico e os tempos de manutenção sem depender de mensagens soltas entre oficinas.</p></article>
+        <article class="card"><span class="label">03 · Cliente direto</span><h3>Acompanhar e responder</h3><p>Abra o link da OS, confirme o código enviado ao e-mail registrado pela oficina e veja os detalhes disponíveis para aquele atendimento.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt" aria-labelledby="offline-titulo">
+    <div class="wrap">
+      <div class="in-offline">
+        <div><span class="eyebrow">Trabalho em campo</span><h2 id="offline-titulo">O checklist não precisa parar quando o sinal cai</h2><p>Depois de acessar a OS e os modelos com internet, a equipe pode continuar o checklist e registrar fotos e tarefas compatíveis no aparelho. Ao reconectar, acompanhe a fila e confirme o envio antes de encerrar o trabalho.</p></div>
+        <aside><strong>O que pede conexão</strong><p>Primeiro acesso e atualização dos dados, sincronização, orçamento online, consulta por link e etapas de gestão.</p></aside>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="faq-titulo">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Perguntas frequentes</span><h2 id="faq-titulo">Antes de levar o Inspect para a oficina</h2></div>
+      <div class="in-faq">
+        <details><summary>O cliente precisa de conta e senha?</summary><p>O acesso à OS usa um código temporário enviado ao e-mail autorizado pela oficina. Encaminhar o link não dá acesso às fotos ou ao orçamento, e a prévia é genérica.</p></details>
+        <details><summary>O que fica guardado sem internet?</summary><p>Nos fluxos compatíveis, o aparelho guarda checklists, evidências e registros de tarefas para sincronizar depois. Abra a OS com conexão antes de ir a campo e confira as pendências quando voltar.</p></details>
+        <details><summary>O Inspect emite nota fiscal?</summary><p>Não. Quando habilitado, o módulo importa e organiza o XML de uma nota já emitida e ajuda a relacioná-la ao serviço e à cobrança. A emissão fiscal acontece no sistema emissor.</p></details>
+        <details><summary>Como avaliar se serve para minha operação?</summary><p>Na apresentação, escolha um caso comum da sua oficina: do primeiro checklist à aprovação e à entrega. Assim dá para comparar o fluxo com o que a equipe faz hoje.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="in-cta" aria-labelledby="demo-titulo">
+    <div class="wrap"><div><span class="eyebrow">Converse com a NEXUM</span><h2 id="demo-titulo">Como sua equipe atende um veículo hoje?</h2><p>Conte como funciona sua operação. Na demonstração, mostramos onde o Inspect se encaixa no seu dia a dia.</p></div><a class="btn btn-primary" href="../?assunto=inspect#contato">Quero ver o Inspect</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap in-footer-inner">
+    <a href="../" aria-label="NEXUM CORE Systems, início"><img src="../site/logos/nexum-core-systems-escuro.svg" width="157" height="40" alt="NEXUM CORE Systems"></a>
+    <nav aria-label="Navegação de rodapé"><a href="../inspect/" aria-current="page">NEXUM Inspect</a><a href="../fleet/">NEXUM Fleet</a><a href="../#projetos">Sob medida</a><a href="../#contato">Contato</a></nav>
+  </div>
+</footer>
+<script>
+(() => {
+  const tablist = document.querySelector('.in-tour-tabs');
+  const tabs = Array.from(tablist.querySelectorAll('a'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  if (panels.some(panel => !panel)) return;
+  const controls = document.querySelector('.in-tour-controls');
+  const previous = controls.querySelector('[data-tour-prev]');
+  const next = controls.querySelector('[data-tour-next]');
+  const count = controls.querySelector('[data-tour-count]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  const show = (index, focusTab, animate) => {
+    active = index;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+      panels[i].classList.remove('in-animate');
+      if (selected && animate && !reduce.matches) panels[i].classList.add('in-animate');
+    });
+    previous.disabled = index === 0;
+    next.disabled = index === tabs.length - 1;
+    count.textContent = 'Etapa ' + (index + 1) + ' de ' + tabs.length;
+    if (focusTab) tabs[index].focus({ preventScroll: true });
+  };
+  tablist.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    panels[i].tabIndex = 0;
+    tab.addEventListener('click', event => { event.preventDefault(); show(i, false, i !== active); });
+    tab.addEventListener('keydown', event => {
+      let target;
+      if (event.key === 'ArrowRight') target = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') target = (i + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = tabs.length - 1;
+      else if (event.key === ' ') { event.preventDefault(); show(i, false, false); return; }
+      else return;
+      event.preventDefault();
+      show(target, true, target !== active);
+    });
+  });
+  previous.addEventListener('click', () => { if (active > 0) show(active - 1, true, true); });
+  next.addEventListener('click', () => { if (active < tabs.length - 1) show(active + 1, true, true); });
+  const initial = tabs.findIndex(tab => tab.hash === location.hash);
+  show(initial >= 0 ? initial : 0, false, false);
+  controls.hidden = false;
+})();
+</script>
+</body>
+</html>

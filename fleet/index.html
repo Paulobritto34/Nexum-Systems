@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b45">
+<meta name="description" content="NEXUM Fleet conecta planejamento de rotas, operação a bordo, rastreamento de veículos e medição do transporte em um só fluxo.">
+<title>NEXUM Fleet | Rotas, frota e transporte coletivo</title>
+<link rel="icon" type="image/svg+xml" href="../site/nexum-icone.svg">
+<link rel="stylesheet" href="../site/nexum-web.css">
+<style>
+  .fleet-hero { overflow:hidden; color:#f8fffe; background:radial-gradient(ellipse at 86% 28%,#224c64 0%,#142b45 54%,#102438 100%); }
+  .fleet-hero .hero-grid { align-items:center; }
+  .fleet-hero .eyebrow, .fleet-map .eyebrow { color:#92e8da; }
+  .fleet-hero h1 { max-width:15ch; }
+  .fleet-hero .hero-copy > p:not(.eyebrow) { color:#d7e6ee; max-width:48ch; }
+  .fleet-hero .hero-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.15rem; }
+  .fleet-hero .btn-secondary { color:#f4fffd; border-color:#a3becb; }
+  .fleet-hero .btn-secondary:hover { color:#142b45; background:#eaf8f6; border-color:#eaf8f6; }
+  .fleet-map { margin:0; min-width:0; padding:1rem; background:#132a41; border:1px solid #468178; border-radius:1.4rem; box-shadow:0 1.35rem 4rem #08192755; }
+  .fleet-map svg { display:block; width:100%; height:auto; }
+  .fleet-map figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.45rem 1rem; padding:.65rem .35rem 0; color:#d7e6ee; font-size:.78rem; }
+  .fleet-map .fleet-trace { stroke-dasharray:700; animation:fleet-trace 1.6s ease-out both; }
+  @keyframes fleet-trace { from { stroke-dashoffset:700 } to { stroke-dashoffset:0 } }
+  .fleet-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; padding-block:1rem; }
+  .fleet-strip div { border-inline-start:2px solid #147d92; padding:.1rem .7rem; color:#36536a; font-size:.88rem; }
+  .fleet-strip strong { display:block; font-family:Manrope,Inter,system-ui,sans-serif; color:#142b45; font-size:1rem; }
+  .fleet-journey { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  .fleet-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin:0 0 1.1rem; }
+  .fleet-tabs[hidden] { display:none; }
+  .fleet-tabs button { appearance:none; min-height:3.5rem; border:1px solid #bdd0d7; padding:.55rem .5rem; border-radius:.72rem; color:#142b45; background:#fff; cursor:pointer; font:inherit; font-weight:750; }
+  .fleet-tabs button:hover { background:#eaf8f6; }
+  .fleet-tabs button[aria-pressed=true] { background:#142b45; border-color:#142b45; color:#fff; }
+  .fleet-tabs button span { display:block; font-size:.73rem; font-weight:800; color:#156f7d; }
+  .fleet-tabs button[aria-pressed=true] span { color:#92e8da; }
+  .fleet-tabs button:focus-visible, .fleet-disclosure summary:focus-visible, .fleet-capture a:focus-visible { outline:3px solid #147d92; outline-offset:3px; }
+  .fleet-readout { position:relative; min-height:15rem; }
+  .fleet-phase { animation:fleet-enter .44s ease both; }
+  .fleet-phase[hidden] { display:none; }
+  .fleet-phase h3 { margin-top:.2rem; }
+  .fleet-phase p,.fleet-phase li { color:#36536a; }
+  .fleet-phase ul { padding-inline-start:1.15rem; }
+  .fleet-phase li { margin-block:.45rem; }
+  .fleet-phase li::marker { color:#147d92; }
+  @keyframes fleet-enter { from{opacity:.1;transform:translateY(.45rem)}to{opacity:1;transform:none} }
+  .fleet-sim { margin:0; padding:1rem; border-radius:1.15rem; border:1px solid #d1e1e4; background:#f0f7f7; }
+  .fleet-sim svg { display:block; width:100%; height:auto; }
+  .fleet-sim figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.35rem .75rem; color:#305269; font-size:.8rem; }
+  .fleet-sim figcaption strong { color:#142b45; }
+  .fleet-sim .travel { transform:translate(66px,191px); transition:transform .8s cubic-bezier(.18,.7,.3,1); }
+  .fleet-sim[data-phase="1"] .travel { transform:translate(143px,133px); }
+  .fleet-sim[data-phase="2"] .travel { transform:translate(233px,101px); }
+  .fleet-sim[data-phase="3"] .travel { transform:translate(358px,61px); }
+  .fleet-sim .signal-ring { opacity:0; }
+  .fleet-sim[data-phase="2"] .signal-ring { animation:fleet-signal .9s ease-out; }
+  @keyframes fleet-signal { 0%{opacity:.6;transform:scale(.75)}100%{opacity:0;transform:scale(2.1)} }
+  .fleet-module { display:grid; align-content:start; gap:.4rem; }
+  .fleet-module h3,.fleet-module p { margin:0; }
+  .fleet-module ul,.fleet-points { padding-inline-start:1.15rem; }
+  .fleet-module li,.fleet-points li { margin:.45rem 0; }
+  .fleet-tag { justify-self:start; display:inline-block; border-radius:99px; padding:.25rem .62rem; background:#e2f3f0; color:#115d59; font-size:.75rem; font-weight:800; letter-spacing:.02em; }
+  .fleet-roles .card { border-top:3px solid #147d92; }
+  .fleet-roles .card h3 { margin-top:0; }
+  .fleet-example { padding:clamp(1.2rem,3.4vw,2.5rem); border-radius:1.2rem; color:#f9ffff; background:linear-gradient(127deg,#142b45,#193e54); }
+  .fleet-example .eyebrow { color:#92e8da; }
+  .fleet-example h3 { margin-top:.4rem; }
+  .fleet-example p { color:#d7e6ee; }
+  .fleet-disclosure { border-bottom:1px solid #d2e1e4; padding:.8rem 0; }
+  .fleet-disclosure summary { cursor:pointer; font-weight:800; padding:.35rem 0; }
+  .fleet-disclosure p { max-width:66ch; margin:.35rem 0; color:#36536a; }
+  .fleet-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .fleet-capture { margin:0; border:1px solid #cfdee3; border-radius:1.05rem; overflow:hidden; background:#fff; }
+  .fleet-capture a { display:block; overflow:hidden; background:#e5eff1; }
+  .fleet-capture img { display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; object-position:center top; transition:transform .3s; }
+  .fleet-capture a:hover img { transform:scale(1.025); }
+  .fleet-capture figcaption { display:block; padding:.9rem 1rem 1rem; color:#36536a; }
+  .fleet-capture figcaption strong { display:block; color:#142b45; }
+  .fleet-cta { margin-top:1.45rem; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+  @media(max-width:700px){.fleet-strip{grid-template-columns:1fr}.fleet-journey,.fleet-gallery{grid-template-columns:1fr}.fleet-readout{min-height:0}.fleet-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(prefers-reduced-motion:reduce){.fleet-hero *,.fleet-phase,.fleet-sim *,.fleet-capture img{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="../" aria-label="NEXUM CORE Systems, início"><img width="156" height="44" src="../site/logos/nexum-core-systems-claro.svg" alt="NEXUM CORE Systems"></a>
+  <nav class="nav-links" aria-label="Navegação principal">
+    <a href="../inspect/">Inspect</a>
+    <a href="../fleet/" aria-current="page">Fleet</a>
+    <a href="../#projetos">Sob medida</a>
+    <a href="../#contato">Contato</a>
+  </nav>
+</div></header>
+<main id="conteudo">
+  <section class="hero fleet-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">NEXUM Fleet · Gestão de transporte</p>
+        <h1>Da rota planejada à viagem conferida.</h1>
+        <p>Organize rotas e passageiros, acompanhe os veículos no mapa e confira os quilômetros do contrato com o registro de cada viagem.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Solicitar demonstração</a><a class="btn btn-secondary" href="#fluxo">Ver uma viagem no Fleet</a></div>
+      </div>
+      <figure class="fleet-map hero-art">
+        <svg viewBox="0 0 560 353" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="malha" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#355368" stroke-width="1"/></pattern><linearGradient id="rota-gradiente"><stop stop-color="#69d3be"/><stop offset="1" stop-color="#a7f2dd"/></linearGradient></defs>
+          <rect width="560" height="353" rx="16" fill="#182f48"/>
+          <rect width="560" height="353" rx="16" fill="url(#malha)"/>
+          <g fill="none" stroke="#395970" stroke-width="14" stroke-linecap="round">
+            <path d="M-20 207 105 201 134 157 250 146 292 107 440 101 594 153"/>
+            <path d="M-10 83 109 100 159 142 214 240 267 299 421 273 579 301"/>
+            <path d="M315-20 323 68 348 222 396 384"/>
+          </g>
+          <path d="M24 318Q104 299 135 258T217 205Q267 199 302 166T383 115Q441 116 495 65" fill="none" stroke="#62d5bd" stroke-opacity=".18" stroke-width="29" stroke-linecap="round"/>
+          <path class="fleet-trace" d="M24 318Q104 299 135 258T217 205Q267 199 302 166T383 115Q441 116 495 65" fill="none" stroke="url(#rota-gradiente)" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#182f48" stroke="#a8eadd" stroke-width="4"><circle cx="24" cy="318" r="8"/><circle cx="135" cy="258" r="8"/><circle cx="217" cy="205" r="8"/><circle cx="383" cy="115" r="8"/><circle cx="495" cy="65" r="9"/></g>
+          <g transform="translate(302 166)"><circle r="22" fill="#a3f3df"/><path d="M-9 3V-8a2 2 0 0 1 2-2H7a2 2 0 0 1 2 2V3M-10 3h20v5h-20zM-6 8v3m12-3v3M-6 0h12" fill="none" stroke="#142b45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700"><text x="28" y="288" fill="#ddecf3">Ponto 01</text><text x="334" y="185" fill="#ddecf3">Em viagem</text><text x="427" y="47" fill="#ddecf3">Destino</text></g>
+          <g transform="translate(23 27)"><rect width="148" height="38" rx="19" fill="#25485b"/><circle cx="21" cy="19" r="5" fill="#a7f2dd"/><text x="34" y="24" fill="#ecfaf8" font-family="Inter,Arial,sans-serif" font-size="13">Rota ilustrativa</text></g>
+        </svg>
+        <figcaption><strong>Rota, veículo e pontos de embarque</strong><span>Ilustração do fluxo · sem dados reais</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="wrap fleet-strip" aria-label="Frentes do Fleet">
+    <div><strong>Planejamento de rotas</strong>Por base, turno e ponto de embarque.</div>
+    <div><strong>Operação registrada a bordo</strong>Com sincronização quando a conexão voltar.</div>
+    <div><strong>Medição por rota e por dia</strong>Com tolerância, análise e fechamento.</div>
+  </div>
+
+  <section class="section section-alt" id="fluxo">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Do início ao fechamento</p>
+        <h2>Uma viagem, quatro momentos de decisão.</h2>
+        <p class="muted">Acompanhe uma rota de transporte de funcionários, do planejamento até a conferência. Selecione a etapa para avançar no mapa ilustrativo.</p>
+      </header>
+      <div class="fleet-tabs" id="fleet-controles" role="group" aria-label="Etapas da viagem" hidden>
+        <button type="button" data-fase="0" aria-controls="fleet-f1" aria-pressed="true"><span>01</span>Planejar</button>
+        <button type="button" data-fase="1" aria-controls="fleet-f2" aria-pressed="false"><span>02</span>Embarcar</button>
+        <button type="button" data-fase="2" aria-controls="fleet-f3" aria-pressed="false"><span>03</span>Acompanhar</button>
+        <button type="button" data-fase="3" aria-controls="fleet-f4" aria-pressed="false"><span>04</span>Conferir</button>
+      </div>
+      <div class="fleet-journey">
+        <div class="fleet-readout">
+          <article id="fleet-f1" class="card fleet-phase"><p class="eyebrow">01 · Programação</p><h3>Quem embarca, onde e em qual turno?</h3><p>O programador organiza bases, horários, pontos e passageiros. No mapa, compara o traçado e a distribuição de embarques antes de colocar uma alteração em operação.</p><ul><li>Rotas e horários com versões.</li><li>Otimização a partir dos locais de embarque, com análise do gestor.</li><li>Portal para o passageiro consultar rota, horário e veículo.</li></ul></article>
+          <article id="fleet-f2" class="card fleet-phase"><p class="eyebrow">02 · Computador de bordo</p><h3>O turno começa antes de o veículo sair.</h3><p>O motorista faz o checklist de saída e registra os embarques a partir do app Android de bordo. Em uma área sem sinal, o app continua registrando e sincroniza quando a conexão volta.</p><ul><li>Embarque e desembarque por crachá com leitor compatível ou selo digital.</li><li>Registro da viagem na parte diária.</li><li>Itens críticos da vistoria entram na fila de alertas.</li></ul></article>
+          <article id="fleet-f3" class="card fleet-phase"><p class="eyebrow">03 · Monitoramento</p><h3>Saiba o que está acontecendo e o que exige atenção.</h3><p>A central consulta a última posição recebida, distingue veículos em movimento, parados ou sem sinal, e usa alertas e histórico para investigar ocorrências.</p><ul><li>Mapa, trajeto, paradas e quilômetros conforme a fonte de posição.</li><li>Cercas e alertas de velocidade, entrada e saída.</li><li>Tratamento de alertas com motivo e histórico.</li></ul></article>
+          <article id="fleet-f4" class="card fleet-phase"><p class="eyebrow">04 · Medição contratual</p><h3>Feche o período pelos registros de operação.</h3><p>A gestão compara o quilômetro previsto com o registrado por rota e por dia. O que fica fora da tolerância configurada vai para decisão, sem misturar exceção com rotina.</p><ul><li>Grade de quilômetros com situação da conferência.</li><li>Decisões registradas e aprovação em lote onde couber.</li><li>Fechamento da medição conforme o contrato.</li></ul></article>
+        </div>
+        <figure class="fleet-sim" id="fleet-sim" data-phase="0">
+          <svg viewBox="0 0 422 255" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect width="422" height="255" rx="15" fill="#e5eff1"/>
+            <path d="M0 178 62 175 133 121 239 86 420 27M-20 222l108-18 92-59 115-29 139-72M98-10l37 105 38 118 9 55M258-15l29 59 33 167 17 66" stroke="#cfdee4" stroke-width="16" fill="none"/>
+            <path d="M24 217 66 191 143 133 233 101 358 61 401 39" fill="none" stroke="#b8ded7" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 217 66 191 143 133 233 101 358 61 401 39" fill="none" stroke="#147d92" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#fff" stroke="#147d92" stroke-width="3"><circle cx="66" cy="191" r="7"/><circle cx="143" cy="133" r="7"/><circle cx="233" cy="101" r="7"/><circle cx="358" cy="61" r="7"/></g>
+            <g fill="#2b5166" font-family="Inter,Arial,sans-serif" font-weight="750" font-size="13"><text x="29" y="168">Base</text><text x="102" y="107">Embarque</text><text x="213" y="77">Em rota</text><text x="321" y="34">Destino</text></g>
+            <g class="travel"><circle class="signal-ring" r="21" fill="none" stroke="#147d92" stroke-width="3"/><circle r="16" fill="#142b45"/><path d="M-6 2v-7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M-7 2H7v4H-7zM-4 6v2m8-2v2M-4 0h8" fill="none" stroke="#e6f9f5" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+          <figcaption><strong id="fleet-estado" aria-live="polite">Em planejamento</strong><span>Trajeto ilustrativo</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modulos">
+    <div class="wrap">
+      <header class="section-head"><p class="eyebrow">Módulos</p><h2>Comece com a frota. Adicione passageiros quando precisar.</h2><p class="muted">O módulo de passageiros usa os registros de veículos, motoristas e posições da base de frota e telemetria.</p></header>
+      <div class="grid-2">
+        <article class="card fleet-module"><span class="fleet-tag">Base da plataforma</span><h3>Frota e Telemetria</h3><p>Para operações que precisam acompanhar veículos, registrar viagens e tratar ocorrências da frota.</p><ul class="fleet-points"><li>Controle de veículos, motoristas e rastreadores.</li><li>Última posição, histórico de trajeto, períodos de parada e alertas.</li><li>Checklist diário, parte diária de viagem e acompanhamento de não conformidades.</li></ul></article>
+        <article class="card fleet-module"><span class="fleet-tag">Módulo complementar</span><h3>Gestão de Passageiros</h3><p>Para o transporte coletivo contratado, como o deslocamento de equipes entre bases e turnos.</p><ul class="fleet-points"><li>Mapas de rotas, horários, pontos, passageiros e solicitações de mudança.</li><li>Otimização de rotas, acompanhamento de SLA e embarque identificado.</li><li>Consulta pelo passageiro e medição para transportadora e contratante.</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="equipes">
+    <div class="wrap">
+      <header class="section-head"><p class="eyebrow">Visões por equipe</p><h2>Cada pessoa vê o que precisa para agir.</h2><p class="muted">Os acessos podem ser organizados por papel, base e contratante. Assim, a equipe de bordo, a central e quem confere o contrato não precisam usar a mesma tela nem ter as mesmas permissões.</p></header>
+      <div class="grid-3 fleet-roles">
+        <article class="card"><h3>Transportadora e central</h3><p>Programam as rotas, vinculam veículos e motoristas, acompanham a operação e tratam alertas e pendências durante o turno.</p></article>
+        <article class="card"><h3>Motorista e passageiro</h3><p>O motorista registra a operação no bordo Android. O passageiro consulta a rota, o horário e o veículo no portal.</p></article>
+        <article class="card"><h3>Contratante</h3><p>Consulta a operação e confere a medição do próprio contrato, sem acessar as rotas ou registros de outros contratantes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="implantacao">
+    <div class="wrap grid-2">
+      <article class="fleet-example">
+        <p class="eyebrow">Por onde começar</p><h3>Teste o Fleet em uma base, um turno e uma rota.</h3>
+        <p>Escolha uma linha que a equipe já conheça. Cadastre os pontos, confirme qual aparelho irá a bordo e compare a parte diária com a posição recebida e a grade de quilômetros no fechamento.</p>
+        <p>Use a demonstração para decidir se vale começar pela telemetria ou incluir o embarque desde o início.</p>
+      </article>
+      <div>
+        <p class="eyebrow">Perguntas de operação</p><h2>Antes da primeira viagem.</h2>
+        <details class="fleet-disclosure"><summary>O que acontece quando o veículo perde o sinal?</summary><p>O bordo conserva os registros locais para sincronizar depois. A central usa a última posição recebida e sinaliza quando não há posição recente; isso não equivale a rastreamento ao vivo sem conexão.</p></details>
+        <details class="fleet-disclosure"><summary>Preciso substituir todos os rastreadores?</summary><p>Não presuma troca antes de avaliar a frota. O Fleet documenta suporte ao protocolo ASCII RST e integração Multiportal; confirme o modelo, a fonte de posição e a cobertura do cenário com a NEXUM na demonstração.</p></details>
+        <details class="fleet-disclosure"><summary>O contratante pode conferir o que a transportadora executou?</summary><p>Sim. As visões e permissões permitem ao contratante acompanhar e conferir os registros do seu próprio contrato, enquanto a transportadora opera as rotas sob sua gestão.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="telas">
+    <div class="wrap">
+      <header class="section-head"><p class="eyebrow">Telas do produto</p><h2>Como a operação aparece no Fleet.</h2><p class="muted">Capturas da operação demonstrativa. Os números e trajetos são exemplos, não projeções de desempenho.</p></header>
+      <div class="fleet-gallery">
+        <figure class="fleet-capture"><a href="dashboard-demo.webp" aria-label="Ampliar captura do painel operacional"><img src="dashboard-demo.webp" loading="lazy" decoding="async" width="1200" height="999" alt="Painel operacional do Fleet com pendências, viagens, ocupação e quilômetros rodados."></a><figcaption><strong>Painel operacional</strong>Pendências do dia e indicadores para acompanhar execução e ocupação.</figcaption></figure>
+        <figure class="fleet-capture"><a href="../site/prints/mapa-rotas.webp" aria-label="Ampliar captura do mapa de rotas"><img src="../site/prints/mapa-rotas.webp" loading="lazy" decoding="async" width="1910" height="806" alt="Mapa de demonstração do Fleet com rotas coloridas e pontos de embarque numerados."></a><figcaption><strong>Mapa de rotas</strong>Traçados e pontos de embarque da base, comparados no mesmo mapa.</figcaption></figure>
+      </div>
+      <div class="fleet-cta"><a class="btn btn-primary" href="../?assunto=fleet#contato">Conversar sobre a minha operação</a><a class="btn btn-secondary" href="../inspect/">Conhecer o NEXUM Inspect</a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><p>© NEXUM CORE Systems.</p><p><a href="../">Início</a> · <a href="../#projetos">Sob medida</a> · <a href="../#contato">Contato</a></p></div></footer>
+<script>
+(function () {
+  var controles = document.getElementById('fleet-controles');
+  var botoes = Array.from(controles.querySelectorAll('button'));
+  var mapa = document.getElementById('fleet-sim');
+  var estado = document.getElementById('fleet-estado');
+  var etapas = ['Em planejamento', 'Embarques registrados a bordo', 'Viagem em acompanhamento', 'Viagem enviada para conferência'];
+  function selecionar(indice) {
+    botoes.forEach(function (botao, i) {
+      botao.setAttribute('aria-pressed', String(i === indice));
+      document.getElementById(botao.getAttribute('aria-controls')).hidden = i !== indice;
+    });
+    mapa.dataset.phase = String(indice);
+    estado.textContent = etapas[indice];
+  }
+  botoes.forEach(function (botao, indice) {
+    botao.addEventListener('click', function () { selecionar(indice); });
+  });
+  selecionar(0);
+  controles.hidden = false;
+}());
+</script>
+</body>
+</html>
