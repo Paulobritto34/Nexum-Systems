@@ -76,6 +76,26 @@
   .fleet-capture figcaption { display:block; padding:.9rem 1rem 1rem; color:#36536a; }
   .fleet-capture figcaption strong { display:block; color:#142b45; }
   .fleet-cta { margin-top:1.45rem; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+  .fleet-scenario-label { display:inline-flex; align-items:center; gap:.44rem; border:1px solid #bdd8d8; background:#eff9f7; color:#115d59; padding:.3rem .65rem; border-radius:99px; font-size:.78rem; font-weight:800; }
+  .fleet-phase .fleet-decision { margin:1rem 0 0; padding:.75rem .9rem; border-inline-start:3px solid #147d92; background:#edf7f6; border-radius:0 .6rem .6rem 0; }
+  .fleet-decision strong { display:block; color:#142b45; }
+  .fleet-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; margin:.85rem 0 0; }
+  .fleet-metrics[hidden] { display:none; }
+  .fleet-metrics div { min-width:0; padding:.65rem .7rem; border:1px solid #d1e1e4; border-radius:.65rem; background:#fff; }
+  .fleet-metrics dt { color:#36536a; font-size:.76rem; line-height:1.35; }
+  .fleet-metrics dd { margin:.12rem 0 0; color:#142b45; font-size:clamp(1.06rem,2.8vw,1.4rem); font-weight:800; font-variant-numeric:tabular-nums; line-height:1.25; }
+  .fleet-reconcile { margin:1.3rem 0 0; padding:clamp(1rem,3.8vw,2.2rem); border-radius:1.15rem; background:#142b45; color:#f9ffff; }
+  .fleet-reconcile .eyebrow { color:#92e8da; }
+  .fleet-reconcile h2 { margin:.35rem 0; }
+  .fleet-reconcile > p:not(.eyebrow) { color:#d7e6ee; max-width:72ch; }
+  .fleet-reconcile-grid { display:grid; gap:.7rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1rem; }
+  .fleet-result { padding:1rem; border:1px solid #516e80; border-radius:.8rem; background:#1c374e; }
+  .fleet-result h3 { margin:.45rem 0 .25rem; font-size:1.15rem; }
+  .fleet-result p { margin:0; color:#d7e6ee; }
+  .fleet-result .fleet-tag { background:#c9f1e8; color:#134c47; }
+  .fleet-result .fleet-review { background:#ffe6ad; color:#633a08; }
+  .fleet-result .fleet-estimate { background:#dbe8f5; color:#204868; }
+  @media(max-width:700px){.fleet-reconcile-grid{grid-template-columns:1fr}.fleet-journey:has(.fleet-metrics:not([hidden])) .fleet-sim{order:-1}}
   @media(max-width:700px){.fleet-strip{grid-template-columns:1fr}.fleet-journey,.fleet-gallery{grid-template-columns:1fr}.fleet-readout{min-height:0}.fleet-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(prefers-reduced-motion:reduce){.fleet-hero *,.fleet-phase,.fleet-sim *,.fleet-capture img{animation:none!important;transition:none!important}}
 </style>
@@ -96,8 +116,8 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">NEXUM Fleet · Gestão de transporte</p>
-        <h1>Da rota planejada à viagem conferida.</h1>
-        <p>Organize rotas e passageiros, acompanhe os veículos no mapa e confira os quilômetros do contrato com o registro de cada viagem.</p>
+        <h1>Do embarque à medição do contrato.</h1>
+        <p>Planeje o transporte com dados de embarque, acompanhe a viagem e confira quais quilômetros entram na medição do contrato.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="../?assunto=fleet#contato">Solicitar demonstração</a><a class="btn btn-secondary" href="#fluxo">Ver uma viagem no Fleet</a></div>
       </div>
       <figure class="fleet-map hero-art">
@@ -132,7 +152,7 @@
       <header class="section-head">
         <p class="eyebrow">Do início ao fechamento</p>
         <h2>Uma viagem, quatro momentos de decisão.</h2>
-        <p class="muted">Acompanhe uma rota de transporte de funcionários, do planejamento até a conferência. Selecione a etapa para avançar no mapa ilustrativo.</p>
+        <p class="muted">Veja como uma equipe usa o Fleet no turno das 6h: da lotação que não apareceu no cadastro ao desvio de quilometragem no fechamento.</p><span class="fleet-scenario-label">Exemplo ilustrativo · dados fictícios</span>
       </header>
       <div class="fleet-tabs" id="fleet-controles" role="group" aria-label="Etapas da viagem" hidden>
         <button type="button" data-fase="0" aria-controls="fleet-f1" aria-pressed="true"><span>01</span>Planejar</button>
@@ -142,10 +162,34 @@
       </div>
       <div class="fleet-journey">
         <div class="fleet-readout">
-          <article id="fleet-f1" class="card fleet-phase"><p class="eyebrow">01 · Programação</p><h3>Quem embarca, onde e em qual turno?</h3><p>O programador organiza bases, horários, pontos e passageiros. No mapa, compara o traçado e a distribuição de embarques antes de colocar uma alteração em operação.</p><ul><li>Rotas e horários com versões.</li><li>Otimização a partir dos locais de embarque, com análise do gestor.</li><li>Portal para o passageiro consultar rota, horário e veículo.</li></ul></article>
-          <article id="fleet-f2" class="card fleet-phase"><p class="eyebrow">02 · Computador de bordo</p><h3>O turno começa antes de o veículo sair.</h3><p>O motorista faz o checklist de saída e registra os embarques a partir do app Android de bordo. Em uma área sem sinal, o app continua registrando e sincroniza quando a conexão volta.</p><ul><li>Embarque e desembarque por crachá com leitor compatível ou selo digital.</li><li>Registro da viagem na parte diária.</li><li>Itens críticos da vistoria entram na fila de alertas.</li></ul></article>
-          <article id="fleet-f3" class="card fleet-phase"><p class="eyebrow">03 · Monitoramento</p><h3>Saiba o que está acontecendo e o que exige atenção.</h3><p>A central consulta a última posição recebida, distingue veículos em movimento, parados ou sem sinal, e usa alertas e histórico para investigar ocorrências.</p><ul><li>Mapa, trajeto, paradas e quilômetros conforme a fonte de posição.</li><li>Cercas e alertas de velocidade, entrada e saída.</li><li>Tratamento de alertas com motivo e histórico.</li></ul></article>
-          <article id="fleet-f4" class="card fleet-phase"><p class="eyebrow">04 · Medição contratual</p><h3>Feche o período pelos registros de operação.</h3><p>A gestão compara o quilômetro previsto com o registrado por rota e por dia. O que fica fora da tolerância configurada vai para decisão, sem misturar exceção com rotina.</p><ul><li>Grade de quilômetros com situação da conferência.</li><li>Decisões registradas e aprovação em lote onde couber.</li><li>Fechamento da medição conforme o contrato.</li></ul></article>
+          <article id="fleet-f1" class="card fleet-phase">
+            <p class="eyebrow">01 · Programação</p>
+            <h3>O cadastro diz 32. O embarque mostrou 41.</h3>
+            <p>Para planejar o turno das 6h, a lista previa 32 passageiros. O histórico da rota mostrou 41 pessoas a bordo no trecho mais cheio. Com um veículo de 40 lugares, olhar só o cadastro esconderia um problema de capacidade.</p>
+            <p>O programador pode comparar o cadastro com os embarques importados, por ponto e turno. Na falta de registros importados, o cadastro serve de referência.</p>
+            <p class="fleet-decision"><strong>Decisão do gestor</strong> Simular um veículo maior ou redistribuir os embarques entre rotas. Conferir capacidade, pontos e horários antes de aprovar a mudança.</p>
+          </article>
+          <article id="fleet-f2" class="card fleet-phase">
+            <p class="eyebrow">02 · Computador de bordo</p>
+            <h3>Prepare a saída antes de entrar em área sem sinal.</h3>
+            <p>O motorista carrega os dados da rota no bordo Android ainda com conexão. No início do turno, registra a saída e faz o checklist. Os embarques podem ser identificados com crachá e leitor compatível.</p>
+            <p>Se o sinal cair, o bordo pode guardar registros compatíveis da viagem, como embarques e ocorrências, e enviá-los quando a rede voltar.</p>
+            <p class="fleet-decision"><strong>Decisão da equipe de bordo</strong> Se o checklist indicar um problema grave, seguir o procedimento da operação. O alerta não é um bloqueio automático de saída.</p>
+          </article>
+          <article id="fleet-f3" class="card fleet-phase">
+            <p class="eyebrow">03 · Monitoramento</p>
+            <h3>Posição antiga não é posição ao vivo.</h3>
+            <p>Às 6h25, a última posição recebida do veículo é das 6h18. Antes de concluir que houve atraso ou parada, a central confere a hora da posição e a fonte do dado.</p>
+            <p>Quando o sinal volta, os registros pendentes podem sincronizar. A equipe usa o histórico de posições, paradas e ocorrências para entender o que aconteceu.</p>
+            <p class="fleet-decision"><strong>Decisão da central</strong> Diferenciar uma perda de sinal de uma ocorrência na rota e tratar o alerta com o contexto da viagem.</p>
+          </article>
+          <article id="fleet-f4" class="card fleet-phase">
+            <p class="eyebrow">04 · Medição contratual</p>
+            <h3>A rota previa 38 km. O hodômetro registrou 46.</h3>
+            <p>A grade compara os quilômetros previstos e registrados por rota, dia e sentido. Com uma tolerância de 5 km no exemplo, os 8 km de diferença ficam pendentes para análise.</p>
+            <p>Quilometragem, viagens extras e despesas têm conferências próprias antes do fechamento do boletim.</p>
+            <p class="fleet-decision"><strong>Decisão de quem confere o contrato</strong> Verificar o registro da viagem e o motivo da diferença antes de aprovar. Um km estimado não é prova de distância rodada.</p>
+          </article>
         </div>
         <figure class="fleet-sim" id="fleet-sim" data-phase="0">
           <svg viewBox="0 0 422 255" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -157,9 +201,23 @@
             <g fill="#2b5166" font-family="Inter,Arial,sans-serif" font-weight="750" font-size="13"><text x="29" y="168">Base</text><text x="102" y="107">Embarque</text><text x="213" y="77">Em rota</text><text x="321" y="34">Destino</text></g>
             <g class="travel"><circle class="signal-ring" r="21" fill="none" stroke="#147d92" stroke-width="3"/><circle r="16" fill="#142b45"/><path d="M-6 2v-7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M-7 2H7v4H-7zM-4 6v2m8-2v2M-4 0h8" fill="none" stroke="#e6f9f5" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></g>
           </svg>
+          <dl class="fleet-metrics" id="fleet-metricas" hidden>
+            <div><dt></dt><dd></dd></div>
+            <div><dt></dt><dd></dd></div>
+          </dl>
           <figcaption><strong id="fleet-estado" aria-live="polite">Em planejamento</strong><span>Trajeto ilustrativo</span></figcaption>
         </figure>
       </div>
+      <section class="fleet-reconcile" aria-labelledby="fleet-medicao-titulo" id="medicao">
+        <p class="eyebrow">Entenda a medição</p>
+        <h2 id="fleet-medicao-titulo">Três resultados para a mesma rota.</h2>
+        <p>Exemplo com 38 km previstos e tolerância de 5 km. O número só faz sentido junto com a origem do registro.</p>
+        <div class="fleet-reconcile-grid">
+          <article class="fleet-result"><span class="fleet-tag">Dentro da tolerância</span><h3>39 km no hodômetro</h3><p>Diferença de 1 km. Se não houver outra pendência, a quilometragem pode ser aceita automaticamente pela regra.</p></article>
+          <article class="fleet-result"><span class="fleet-tag fleet-review">Revisar diferença</span><h3>46 km no hodômetro</h3><p>Diferença de 8 km. A equipe confere a viagem e decide como tratar o desvio antes de fechar.</p></article>
+          <article class="fleet-result"><span class="fleet-tag fleet-estimate">Valor estimado</span><h3>Sem leitura de hodômetro</h3><p>A grade pode usar a distância prevista como estimativa. Mesmo se os valores coincidirem, confira a origem antes de fechar: distância prevista não comprova o que foi rodado.</p></article>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -188,12 +246,12 @@
     <div class="wrap grid-2">
       <article class="fleet-example">
         <p class="eyebrow">Por onde começar</p><h3>Teste o Fleet em uma base, um turno e uma rota.</h3>
-        <p>Escolha uma linha que a equipe já conheça. Cadastre os pontos, confirme qual aparelho irá a bordo e compare a parte diária com a posição recebida e a grade de quilômetros no fechamento.</p>
-        <p>Use a demonstração para decidir se vale começar pela telemetria ou incluir o embarque desde o início.</p>
+        <p>Escolha uma linha conhecida, nos dois sentidos. Use um tablet Android dedicado e carregue os dados da rota antes de sair. Passe por um trecho sem sinal, confira o que sincronizou e compare o boletim com sua conferência manual.</p>
+        <p>Leve à demonstração um exemplo de roteiro, um registro de embarques e um boletim, todos sem dados pessoais. Assim dá para avaliar se faz sentido começar pela telemetria ou incluir os passageiros desde o primeiro teste.</p>
       </article>
       <div>
         <p class="eyebrow">Perguntas de operação</p><h2>Antes da primeira viagem.</h2>
-        <details class="fleet-disclosure"><summary>O que acontece quando o veículo perde o sinal?</summary><p>O bordo conserva os registros locais para sincronizar depois. A central usa a última posição recebida e sinaliza quando não há posição recente; isso não equivale a rastreamento ao vivo sem conexão.</p></details>
+        <details class="fleet-disclosure"><summary>O que acontece quando o veículo perde o sinal?</summary><p>Com os dados da rota carregados antes da saída, o bordo Android guarda os registros compatíveis para sincronizar depois. Sem conexão, a central mostra a última posição recebida, não a posição ao vivo.</p></details>
         <details class="fleet-disclosure"><summary>Preciso substituir todos os rastreadores?</summary><p>Não presuma troca antes de avaliar a frota. O Fleet documenta suporte ao protocolo ASCII RST e integração Multiportal; confirme o modelo, a fonte de posição e a cobertura do cenário com a NEXUM na demonstração.</p></details>
         <details class="fleet-disclosure"><summary>O contratante pode conferir o que a transportadora executou?</summary><p>Sim. As visões e permissões permitem ao contratante acompanhar e conferir os registros do seu próprio contrato, enquanto a transportadora opera as rotas sob sua gestão.</p></details>
       </div>
@@ -218,7 +276,14 @@
   var botoes = Array.from(controles.querySelectorAll('button'));
   var mapa = document.getElementById('fleet-sim');
   var estado = document.getElementById('fleet-estado');
-  var etapas = ['Em planejamento', 'Embarques registrados a bordo', 'Viagem em acompanhamento', 'Viagem enviada para conferência'];
+  var etapas = ['Comparar a demanda', 'Registrar a saída e os embarques', 'Interpretar a última posição', 'Conferir a diferença de km'];
+  var metricas = document.getElementById('fleet-metricas');
+  var pares = [
+    [['Passageiros cadastrados', '32'], ['A bordo no trecho mais cheio', '41']],
+    [['Dados da rota', 'Carregados'], ['Rede', 'Sem sinal']],
+    [['Horário da consulta', '06h25'], ['Última posição recebida', '06h18']],
+    [['Distância prevista', '38 km'], ['Registro de hodômetro', '46 km']]
+  ];
   function selecionar(indice) {
     botoes.forEach(function (botao, i) {
       botao.setAttribute('aria-pressed', String(i === indice));
@@ -226,12 +291,28 @@
     });
     mapa.dataset.phase = String(indice);
     estado.textContent = etapas[indice];
+    pares[indice].forEach(function (par, i) {
+      metricas.children[i].querySelector('dt').textContent = par[0];
+      metricas.children[i].querySelector('dd').textContent = par[1];
+    });
   }
   botoes.forEach(function (botao, indice) {
     botao.addEventListener('click', function () { selecionar(indice); });
+    botao.addEventListener('keydown', function (evento) {
+      var destino;
+      if (evento.key === 'ArrowRight') destino = (indice + 1) % botoes.length;
+      else if (evento.key === 'ArrowLeft') destino = (indice + botoes.length - 1) % botoes.length;
+      else if (evento.key === 'Home') destino = 0;
+      else if (evento.key === 'End') destino = botoes.length - 1;
+      else return;
+      evento.preventDefault();
+      selecionar(destino);
+      botoes[destino].focus();
+    });
   });
   selecionar(0);
   controles.hidden = false;
+  metricas.hidden = false;
 }());
 </script>
 </body>
